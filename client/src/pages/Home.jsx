@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Heart, Phone, Search, MapPin, Building2, FileText,
@@ -185,7 +185,14 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#143d2b] via-[#1a4d36] to-[#0e2c1f] text-white py-16 px-4">
+      <section className="relative bg-gradient-to-br from-[#143d2b] via-[#1a4d36] to-[#0e2c1f] text-white py-16 px-4 relative overflow-hidden">
+        <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-10 xl:right-20 top-1/2 -translate-y-1/2 -mt-6 z-0">
+          <img
+            src="/logo.jpeg"
+            alt="Home Star Housing India Pvt. Ltd."
+            className="h-52 xl:h-60 w-auto object-contain rounded-2xl shadow-2xl border border-[#B8902E]/40 bg-[#FBFBF9]/95 p-3"
+          />
+        </div>
         <div className="max-w-7xl mx-auto">
           <span className="inline-block bg-[#c69c3d]/20 border border-[#c69c3d]/50 text-[#f3d991] text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Resale Marketplace &middot; Greater Noida West
@@ -265,7 +272,14 @@ export default function Home() {
       </section>
 
       {/* Inventory Grid */}
-      <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full">
+      <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full relative overflow-hidden">
+        <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-10 xl:right-20 top-1/2 -translate-y-1/2 -mt-6 z-0">
+          <img
+            src="/logo.jpeg"
+            alt="Home Star Housing India Pvt. Ltd."
+            className="h-52 xl:h-60 w-auto object-contain rounded-2xl shadow-2xl border border-[#B8902E]/40 bg-[#FBFBF9]/95 p-3"
+          />
+        </div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl font-extrabold text-[#143d2b]">Available Resale Homes</h2>
@@ -402,7 +416,14 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="bg-white border-y border-[#e5dec9] py-12 px-4 sm:px-6">
+      <section id="projects" className="bg-white border-y border-[#e5dec9] py-12 px-4 sm:px-6 relative overflow-hidden">
+        <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-10 xl:right-20 top-1/2 -translate-y-1/2 -mt-6 z-0">
+          <img
+            src="/logo.jpeg"
+            alt="Home Star Housing India Pvt. Ltd."
+            className="h-52 xl:h-60 w-auto object-contain rounded-2xl shadow-2xl border border-[#B8902E]/40 bg-[#FBFBF9]/95 p-3"
+          />
+        </div>
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl font-extrabold text-[#143d2b] mb-2">Our Projects</h2>
           <p className="text-sm text-gray-600 mb-6">Resale inventory across premium societies in Greater Noida West.</p>
@@ -446,7 +467,14 @@ export default function Home() {
       </section>
 
       {/* Sell Section */}
-      <section id="sell" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 w-full">
+      <section id="sell" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 w-full relative overflow-hidden">
+        <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-10 xl:right-20 top-1/2 -translate-y-1/2 -mt-6 z-0">
+          <img
+            src="/logo.jpeg"
+            alt="Home Star Housing India Pvt. Ltd."
+            className="h-52 xl:h-60 w-auto object-contain rounded-2xl shadow-2xl border border-[#B8902E]/40 bg-[#FBFBF9]/95 p-3"
+          />
+        </div>
         <div className="bg-[#143d2b] text-white rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <span className="text-[#f3d991] text-xs font-bold uppercase tracking-wider">Sell your home</span>
