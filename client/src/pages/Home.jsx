@@ -159,7 +159,7 @@ export default function Home() {
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="p-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-600"
+                  className="p-2 rounded-lg border border-[#B8902E]/30 hover:bg-[#0F2E20] text-[#E5E2D9]"
                   title="Logout"
                 >
                   <LogOut className="w-4 h-4" />
@@ -204,13 +204,13 @@ export default function Home() {
           </p>
 
           {/* Search Bar */}
-          <div className="mt-8 bg-[#184833] rounded-2xl p-4 shadow-xl text-gray-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="mt-8 bg-[#184833] rounded-2xl p-4 shadow-xl text-[#FBFBF9] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
-              <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">Project</label>
+              <label className="block text-[11px] font-bold uppercase text-[#E5E2D9] mb-1">Project</label>
               <select
                 value={projectFilter}
                 onChange={(e) => setProjectFilter(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+                className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               >
                 <option value="All">All projects</option>
                 {projects.map((p) => (
@@ -220,22 +220,22 @@ export default function Home() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">Unit / Ref</label>
+              <label className="block text-[11px] font-bold uppercase text-[#E5E2D9] mb-1">Unit / Ref</label>
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="e.g. B1-1505"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+                className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">Budget</label>
+              <label className="block text-[11px] font-bold uppercase text-[#E5E2D9] mb-1">Budget</label>
               <select
                 value={budgetFilter}
                 onChange={(e) => setBudgetFilter(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+                className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               >
                 <option value="All">Any budget</option>
                 <option value="7000000">Up to \u20B970 Lakh</option>
@@ -245,11 +245,11 @@ export default function Home() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">BHK</label>
+              <label className="block text-[11px] font-bold uppercase text-[#E5E2D9] mb-1">BHK</label>
               <select
                 value={bhkFilter}
                 onChange={(e) => setBhkFilter(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+                className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               >
                 <option value="All">All BHK</option>
                 <option value="2BHK">2 BHK</option>
@@ -281,7 +281,7 @@ export default function Home() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl font-extrabold text-[#FBFBF9]">Available Resale Homes</h2>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-[#E5E2D9]">
               Showing {filtered.length} of {properties.length} homes
             </p>
           </div>
@@ -311,10 +311,10 @@ export default function Home() {
         </div>
 
         {loading ? (
-          <div className="text-center py-16 text-gray-500 font-medium">Loading resale inventory...</div>
+          <div className="text-center py-16 text-[#E5E2D9] font-medium">Loading resale inventory...</div>
         ) : filtered.length === 0 ? (
           <div className="bg-[#184833] border border-[#e5dec9] rounded-2xl p-10 text-center">
-            <p className="text-gray-600 font-medium">No matching homes found.</p>
+            <p className="text-[#E5E2D9] font-medium">No matching homes found.</p>
             <button
               onClick={() => {
                 setProjectFilter('All');
@@ -368,23 +368,23 @@ export default function Home() {
 
                     <div className="grid grid-cols-3 gap-2 text-center bg-[#f8f6f0] rounded-xl p-2.5 mb-4">
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-gray-500">Floor</div>
+                        <div className="text-[10px] uppercase font-bold text-[#E5E2D9]">Floor</div>
                         <div className="text-sm font-bold text-[#FBFBF9]">{p.floor}</div>
                       </div>
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-gray-500">Area</div>
+                        <div className="text-[10px] uppercase font-bold text-[#E5E2D9]">Area</div>
                         <div className="text-sm font-bold text-[#FBFBF9]">{p.areaSqFt} ft&sup2;</div>
                       </div>
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-gray-500">Rate</div>
+                        <div className="text-[10px] uppercase font-bold text-[#E5E2D9]">Rate</div>
                         <div className="text-sm font-bold text-[#FBFBF9]">{INR(p.ratePerSqFt)}</div>
                       </div>
                     </div>
 
                     <div className="border-t border-gray-100 pt-3 mb-4">
-                      <div className="text-[11px] font-semibold text-gray-500">Total Price</div>
+                      <div className="text-[11px] font-semibold text-[#E5E2D9]">Total Price</div>
                       <div className="text-2xl font-extrabold text-[#FBFBF9]">{INR(p.totalPrice)}</div>
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-[#E5E2D9]">
                         {INR(p.ratePerSqFt)}/sq ft &times; {p.areaSqFt} sq ft
                       </div>
                     </div>
@@ -423,7 +423,7 @@ export default function Home() {
         />
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl font-extrabold text-[#FBFBF9] mb-2">Our Projects</h2>
-          <p className="text-sm text-gray-600 mb-6">Resale inventory across premium societies in Greater Noida West.</p>
+          <p className="text-sm text-[#E5E2D9] mb-6">Resale inventory across premium societies in Greater Noida West.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {projects.map((proj) => {
               const count = properties.filter((u) => u.project === proj.name).length;
@@ -432,7 +432,7 @@ export default function Home() {
                   <div>
                     <Building2 className="w-7 h-7 text-[#c69c3d] mb-3" />
                     <h3 className="font-bold text-[#FBFBF9] text-base">{proj.name}</h3>
-                    <p className="text-xs text-gray-600 mt-1">{proj.location}</p>
+                    <p className="text-xs text-[#E5E2D9] mt-1">{proj.location}</p>
                     <p className="text-sm font-bold text-[#FBFBF9] mt-3">
                       {count} units from {INR(proj.startingRate)}/sq ft
                     </p>
@@ -544,10 +544,10 @@ export default function Home() {
               </button>
             </div>
             <div className="p-6 space-y-3 text-sm">
-              <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Location</span><span className="font-semibold">{selectedUnit.location}</span></div>
-              <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Floor</span><span className="font-semibold">{selectedUnit.floor}</span></div>
-              <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Area</span><span className="font-semibold">{selectedUnit.areaSqFt} sq ft</span></div>
-              <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Rate</span><span className="font-semibold">{INR(selectedUnit.ratePerSqFt)} / sq ft</span></div>
+              <div className="flex justify-between border-b pb-2"><span className="text-[#E5E2D9]">Location</span><span className="font-semibold">{selectedUnit.location}</span></div>
+              <div className="flex justify-between border-b pb-2"><span className="text-[#E5E2D9]">Floor</span><span className="font-semibold">{selectedUnit.floor}</span></div>
+              <div className="flex justify-between border-b pb-2"><span className="text-[#E5E2D9]">Area</span><span className="font-semibold">{selectedUnit.areaSqFt} sq ft</span></div>
+              <div className="flex justify-between border-b pb-2"><span className="text-[#E5E2D9]">Rate</span><span className="font-semibold">{INR(selectedUnit.ratePerSqFt)} / sq ft</span></div>
               <div className="flex justify-between text-base pt-1"><span className="font-bold text-[#FBFBF9]">Total Price</span><span className="font-extrabold text-[#FBFBF9]">{INR(selectedUnit.totalPrice)}</span></div>
               <a
                 href={enquiryLink(selectedUnit)}
