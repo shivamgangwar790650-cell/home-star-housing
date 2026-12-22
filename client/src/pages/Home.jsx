@@ -124,7 +124,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-[#f8f6f0]">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#184833]/95 backdrop-blur border-b border-[#e5dec9]">
+      <header className="sticky top-0 z-50 bg-[#FBFBF9]/95 backdrop-blur-md border-b border-[#B8902E]/30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href="#buy" className="flex items-center gap-2 shrink-0">
             <Logo className="h-10" />
@@ -271,7 +271,7 @@ export default function Home() {
       </section>
 
       {/* Inventory Grid */}
-      <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full relative overflow-hidden">
+      <section id="buy" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full relative overflow-hidden">
         <img
           src="/logo.jpeg"
           alt=""
@@ -500,7 +500,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="mt-auto bg-[#0e2c1f] text-[#e5dec9] py-10 px-4 sm:px-6">
+      <footer className="bg-[#143D2B] text-[#FBFBF9] border-t-2 border-[#B8902E]">
       <div className="max-w-7xl mx-auto px-4 pt-10 pb-2"><Logo variant="footer" /></div>
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
           <div>

@@ -3,41 +3,36 @@
 @tailwind utilities;
 
 :root {
-  --brand-green: #143D2B;
-  --brand-green-dark: #0F2E20;
-  --brand-green-card: #184833;
-  --brand-cream: #FBFBF9;
-  --brand-cream-muted: #E5E2D9;
-  --brand-gold: #B8902E;
+  --em-green: #143D2B;
+  --em-green-dark: #0E2B1E;
+  --em-cream: #FBFBF9;
+  --em-white: #FFFFFF;
+  --em-gold: #B8902E;
+  --em-gold-hover: #9C7922;
 }
 
 @layer base {
-  html,
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--em-cream);
+    color: var(--em-green);
+  }
+
   body {
-    background-color: var(--brand-green);
-    color: var(--brand-cream);
+    background-color: var(--em-cream);
+    color: var(--em-green);
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Keep form inputs crisp & readable across search bar, modals, and admin panel */
-  input,
-  select,
-  textarea {
-    background-color: var(--brand-cream);
-    color: var(--brand-green);
-    border-color: rgba(184, 144, 46, 0.45);
+  input, select, textarea {
+    background-color: var(--em-white);
+    color: var(--em-green);
+    border: 1px solid rgba(20, 61, 43, 0.2);
   }
 
-  input::placeholder,
-  textarea::placeholder {
-    color: rgba(20, 61, 43, 0.55);
-  }
-
-  input:focus,
-  select:focus,
-  textarea:focus {
+  input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: var(--brand-gold);
-    box-shadow: 0 0 0 2px rgba(184, 144, 46, 0.25);
+    border-color: var(--em-gold);
+    box-shadow: 0 0 0 2px rgba(184, 144, 46, 0.2);
   }
 }
