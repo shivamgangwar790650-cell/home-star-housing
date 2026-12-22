@@ -493,6 +493,9 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="mt-auto bg-[#0e2c1f] text-[#e5dec9] py-10 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
+          <Logo variant="footer" />
+        </div>
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
           <div>
             <div className="font-extrabold text-white text-lg">Home Star Housing India Pvt. Ltd.</div>
