@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Heart, Phone, Search, MapPin, Building2, FileText,
@@ -190,7 +190,8 @@ export default function Home() {
           <span className="inline-block bg-[#c69c3d]/20 border border-[#c69c3d]/50 text-[#f3d991] text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Resale Marketplace &middot; Greater Noida West
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
+          <div className="mb-6"><Logo variant="hero" /></div>
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
             Find your dream home in Greater Noida West
           </h1>
           <p className="mt-3 text-[#e5dec9] text-base sm:text-lg max-w-xl">
@@ -477,6 +478,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="mt-auto bg-[#0e2c1f] text-[#e5dec9] py-10 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto px-4 pt-10 pb-2"><Logo variant="footer" /></div>
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
           <div>
             <div className="font-extrabold text-white text-lg">Home Star Housing India Pvt. Ltd.</div>
