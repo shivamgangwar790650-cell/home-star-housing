@@ -1,27 +1,47 @@
-﻿import { useState } from 'react';
+import React from "react";
 
-export default function Logo({ className = 'h-10' }) {
-  const [imgError, setImgError] = useState(false);
-
-  if (!imgError) {
+export default function Logo({ variant = "nav", className = "" }) {
+  if (variant === "hero") {
     return (
-      <img
-        src="/logo.jpeg"
-        alt="Home Star Housing India Pvt. Ltd."
-        className={`${className} w-auto object-contain rounded`}
-        onError={() => setImgError(true)}
-      />
+      <div className={`flex flex-col items-center justify-center ${className}`}>
+        <div className="bg-[#FBFBF9]/95 px-6 py-4 rounded-2xl shadow-xl border border-[#B8902E]/40">
+          <img
+            src="/logo.jpeg"
+            alt="Home Star Housing India Pvt. Ltd."
+            className="h-28 sm:h-36 md:h-44 w-auto object-contain mx-auto mix-blend-multiply"
+          />
+        </div>
+      </div>
     );
   }
 
-  return (
-    <div className="flex items-center gap-2">
-      <div className="w-9 h-9 rounded-lg bg-[#143d2b] border border-[#c69c3d] flex items-center justify-center text-[#c69c3d] font-bold text-lg">
-        ★
+  if (variant === "footer") {
+    return (
+      <div className={`inline-block bg-white p-2.5 rounded-xl shadow-sm ${className}`}>
+        <img
+          src="/logo.jpeg"
+          alt="Home Star Housing India Pvt. Ltd."
+          className="h-16 w-auto object-contain"
+        />
       </div>
-      <div className="leading-tight">
-        <div className="text-sm font-extrabold tracking-wide text-[#143d2b]">HOME STAR</div>
-        <div className="text-[10px] font-semibold tracking-widest text-[#c69c3d]">HOUSING PVT LTD</div>
+    );
+  }
+
+  // Default: large proportional navbar logo
+  return (
+    <div className={`flex items-center gap-3 shrink-0 py-1 ${className}`}>
+      <img
+        src="/logo.jpeg"
+        alt="Home Star Housing India Pvt. Ltd."
+        className="h-16 md:h-20 w-auto object-contain mix-blend-multiply transition-transform duration-300 hover:scale-105"
+      />
+      <div className="hidden sm:flex flex-col leading-tight">
+        <span className="font-serif text-xl md:text-2xl font-bold tracking-wide text-[#143D2B]">
+          HOME STAR
+        </span>
+        <span className="text-[10px] md:text-xs font-semibold tracking-[0.2em] text-[#B8902E] uppercase">
+          Housing India Pvt. Ltd.
+        </span>
       </div>
     </div>
   );
