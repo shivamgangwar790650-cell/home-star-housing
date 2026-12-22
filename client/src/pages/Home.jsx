@@ -185,13 +185,18 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#143d2b] via-[#1a4d36] to-[#0e2c1f] text-white py-16 px-4">
+      <section className="relative bg-gradient-to-br from-[#143d2b] via-[#1a4d36] to-[#0e2c1f] text-white py-16 px-4 relative overflow-hidden">
+        <img
+          src="/logo.jpeg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 m-auto h-[85%] max-h-[520px] w-auto object-contain opacity-[0.09] mix-blend-multiply"
+        />
         <div className="max-w-7xl mx-auto">
           <span className="inline-block bg-[#c69c3d]/20 border border-[#c69c3d]/50 text-[#f3d991] text-xs font-semibold px-3 py-1 rounded-full mb-4">
             Resale Marketplace &middot; Greater Noida West
           </span>
-          <div className="mb-6"><Logo variant="hero" /></div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl leading-tight">
             Find your dream home in Greater Noida West
           </h1>
           <p className="mt-3 text-[#e5dec9] text-base sm:text-lg max-w-xl">
@@ -266,7 +271,13 @@ export default function Home() {
       </section>
 
       {/* Inventory Grid */}
-      <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full">
+      <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full relative overflow-hidden">
+        <img
+          src="/logo.jpeg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 m-auto h-[85%] max-h-[520px] w-auto object-contain opacity-[0.09] mix-blend-multiply"
+        />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl font-extrabold text-[#143d2b]">Available Resale Homes</h2>
@@ -403,7 +414,13 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="bg-white border-y border-[#e5dec9] py-12 px-4 sm:px-6">
+      <section id="projects" className="bg-white border-y border-[#e5dec9] py-12 px-4 sm:px-6 relative overflow-hidden">
+        <img
+          src="/logo.jpeg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 m-auto h-[85%] max-h-[520px] w-auto object-contain opacity-[0.09] mix-blend-multiply"
+        />
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl font-extrabold text-[#143d2b] mb-2">Our Projects</h2>
           <p className="text-sm text-gray-600 mb-6">Resale inventory across premium societies in Greater Noida West.</p>
@@ -447,7 +464,13 @@ export default function Home() {
       </section>
 
       {/* Sell Section */}
-      <section id="sell" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 w-full">
+      <section id="sell" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 w-full relative overflow-hidden">
+        <img
+          src="/logo.jpeg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 m-auto h-[85%] max-h-[520px] w-auto object-contain opacity-[0.09] mix-blend-multiply"
+        />
         <div className="bg-[#143d2b] text-white rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <span className="text-[#f3d991] text-xs font-bold uppercase tracking-wider">Sell your home</span>
