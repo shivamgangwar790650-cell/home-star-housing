@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { X } from 'lucide-react';
 import API from '../api';
 
@@ -57,23 +57,23 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
           {mode === 'signup' && (
             <>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">Full Name</label>
+                <label className="block text-xs font-semibold text-[#E5E2D9] mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+                  className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
                   placeholder="Enter your name"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-gray-600 mb-1">Phone Number</label>
+                <label className="block text-xs font-semibold text-[#E5E2D9] mb-1">Phone Number</label>
                 <input
                   type="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+                  className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
                   placeholder="+91 98XXXXXXXX"
                 />
               </div>
@@ -81,25 +81,25 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">Email Address</label>
+            <label className="block text-xs font-semibold text-[#E5E2D9] mb-1">Email Address</label>
             <input
               type="email"
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+              className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               placeholder="you@example.com"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">Password</label>
+            <label className="block text-xs font-semibold text-[#E5E2D9] mb-1">Password</label>
             <input
               type="password"
               required
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+              className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               placeholder="Enter password"
             />
           </div>
@@ -112,7 +112,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
             {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Sign Up'}
           </button>
 
-          <div className="text-center text-sm text-gray-600 pt-1">
+          <div className="text-center text-sm text-[#E5E2D9] pt-1">
             {mode === 'login' ? (
               <>
                 New here?{' '}

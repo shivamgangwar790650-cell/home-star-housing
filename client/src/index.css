@@ -1,14 +1,43 @@
-﻿@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --bg-cream: #f8f6f0;
-  --brand-green: #143d2b;
-  --brand-green-dark: #0e2c1f;
-  --brand-gold: #c69c3d;
+  --brand-green: #143D2B;
+  --brand-green-dark: #0F2E20;
+  --brand-green-card: #184833;
+  --brand-cream: #FBFBF9;
+  --brand-cream-muted: #E5E2D9;
+  --brand-gold: #B8902E;
 }
 
-body {
-  background-color: var(--bg-cream);
-  color: #1c241f;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+@layer base {
+  html,
+  body {
+    background-color: var(--brand-green);
+    color: var(--brand-cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Keep form inputs crisp & readable across search bar, modals, and admin panel */
+  input,
+  select,
+  textarea {
+    background-color: var(--brand-cream);
+    color: var(--brand-green);
+    border-color: rgba(184, 144, 46, 0.45);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(20, 61, 43, 0.55);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 2px rgba(184, 144, 46, 0.25);
+  }
 }
