@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, ArrowLeft, ShieldCheck } from 'lucide-react';
 import API from '../api';
@@ -87,7 +87,7 @@ export default function Admin() {
               placeholder="Admin email"
               value={loginForm.email}
               onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
-              className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
             />
             <input
               type="password"
@@ -95,7 +95,7 @@ export default function Admin() {
               placeholder="Password"
               value={loginForm.password}
               onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-              className="w-full border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
             />
             <button type="submit" className="w-full bg-[#143d2b] text-white font-bold py-2.5 rounded-lg hover:bg-[#0e2c1f]">
               Login to Dashboard
@@ -139,16 +139,16 @@ export default function Admin() {
             <select
               value={form.project}
               onChange={(e) => setForm({ ...form, project: e.target.value })}
-              className="border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm"
+              className="border border-gray-300 rounded-lg px-3 py-2 text-sm"
             >
               {projects.map((p) => <option key={p._id} value={p.name}>{p.name}</option>)}
             </select>
-            <input required placeholder="Unit Ref (e.g. B2-1204)" value={form.unitRef} onChange={(e) => setForm({ ...form, unitRef: e.target.value })} className="border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm" />
-            <input required placeholder="BHK (e.g. 3BHK-2T)" value={form.bhk} onChange={(e) => setForm({ ...form, bhk: e.target.value })} className="border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm" />
-            <input required placeholder="Floor (e.g. 12)" value={form.floor} onChange={(e) => setForm({ ...form, floor: e.target.value })} className="border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm" />
-            <input required type="number" placeholder="Area (sq ft)" value={form.areaSqFt} onChange={(e) => setForm({ ...form, areaSqFt: e.target.value })} className="border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm" />
-            <input required type="number" placeholder="Rate (Rs/sq ft)" value={form.ratePerSqFt} onChange={(e) => setForm({ ...form, ratePerSqFt: e.target.value })} className="border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm" />
-            <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="border border-[#B8902E]/30 rounded-lg px-3 py-2 text-sm">
+            <input required placeholder="Unit Ref (e.g. B2-1204)" value={form.unitRef} onChange={(e) => setForm({ ...form, unitRef: e.target.value })} className="border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+            <input required placeholder="BHK (e.g. 3BHK-2T)" value={form.bhk} onChange={(e) => setForm({ ...form, bhk: e.target.value })} className="border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+            <input required placeholder="Floor (e.g. 12)" value={form.floor} onChange={(e) => setForm({ ...form, floor: e.target.value })} className="border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+            <input required type="number" placeholder="Area (sq ft)" value={form.areaSqFt} onChange={(e) => setForm({ ...form, areaSqFt: e.target.value })} className="border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+            <input required type="number" placeholder="Rate (Rs/sq ft)" value={form.ratePerSqFt} onChange={(e) => setForm({ ...form, ratePerSqFt: e.target.value })} className="border border-gray-300 rounded-lg px-3 py-2 text-sm" />
+            <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="border border-gray-300 rounded-lg px-3 py-2 text-sm">
               <option value="Available">Available</option>
               <option value="Hold">Hold</option>
               <option value="Sold">Sold</option>

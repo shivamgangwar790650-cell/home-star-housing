@@ -4,11 +4,11 @@ export default function Logo({ variant = "nav", className = "" }) {
   if (variant === "hero") {
     return (
       <div className={`flex flex-col items-center justify-center ${className}`}>
-        <div className="bg-[#FBFBF9] px-6 py-4 rounded-2xl shadow-xl border border-[#B8902E]/60">
+        <div className="bg-[#FBFBF9]/95 px-6 py-4 rounded-2xl shadow-xl border border-[#B8902E]/40">
           <img
             src="/logo.jpeg"
             alt="Home Star Housing India Pvt. Ltd."
-            className="h-28 sm:h-36 md:h-40 w-auto object-contain mx-auto"
+            className="h-28 sm:h-36 md:h-44 w-auto object-contain mx-auto mix-blend-multiply"
           />
         </div>
       </div>
@@ -17,7 +17,7 @@ export default function Logo({ variant = "nav", className = "" }) {
 
   if (variant === "footer") {
     return (
-      <div className={`inline-block bg-white p-2.5 rounded-xl shadow-md border border-[#B8902E]/40 ${className}`}>
+      <div className={`inline-block bg-white p-2.5 rounded-xl shadow-sm ${className}`}>
         <img
           src="/logo.jpeg"
           alt="Home Star Housing India Pvt. Ltd."
@@ -27,7 +27,7 @@ export default function Logo({ variant = "nav", className = "" }) {
     );
   }
 
-  // Default: proportional navbar logo (fits strictly inside off-white navbar)
+  // Default: proportional navbar logo constrained to fit strictly inside navbar
   return (
     <div className={`flex items-center gap-2.5 shrink-0 max-h-full ${className}`}>
       <img

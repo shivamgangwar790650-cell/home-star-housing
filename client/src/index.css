@@ -1,38 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+﻿@import "tailwindcss";
 
 :root {
-  --em-green: #143D2B;
-  --em-green-dark: #0E2B1E;
-  --em-cream: #FBFBF9;
-  --em-white: #FFFFFF;
-  --em-gold: #B8902E;
-  --em-gold-hover: #9C7922;
+  --bg-cream: #f8f6f0;
+  --brand-green: #143d2b;
+  --brand-green-dark: #0e2c1f;
+  --brand-gold: #c69c3d;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--em-cream);
-    color: var(--em-green);
-  }
-
-  body {
-    background-color: var(--em-cream);
-    color: var(--em-green);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  input, select, textarea {
-    background-color: var(--em-white);
-    color: var(--em-green);
-    border: 1px solid rgba(20, 61, 43, 0.2);
-  }
-
-  input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: var(--em-gold);
-    box-shadow: 0 0 0 2px rgba(184, 144, 46, 0.2);
-  }
+body {
+  background-color: var(--bg-cream);
+  color: #1c241f;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
