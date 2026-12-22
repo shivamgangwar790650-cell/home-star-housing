@@ -21,25 +21,25 @@ export default function Logo({ variant = "nav", className = "" }) {
         <img
           src="/logo.jpeg"
           alt="Home Star Housing India Pvt. Ltd."
-          className="h-16 w-auto object-contain"
+          className="h-14 w-auto object-contain"
         />
       </div>
     );
   }
 
-  // Default: large proportional navbar logo
+  // Default: proportional navbar logo constrained to fit strictly inside navbar
   return (
-    <div className={`flex items-center gap-3 shrink-0 py-1 ${className}`}>
+    <div className={`flex items-center gap-2.5 shrink-0 max-h-full ${className}`}>
       <img
         src="/logo.jpeg"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-16 md:h-20 w-auto object-contain mix-blend-multiply transition-transform duration-300 hover:scale-105"
+        className="h-11 md:h-12 max-h-full w-auto object-contain mix-blend-multiply"
       />
       <div className="hidden sm:flex flex-col leading-tight">
-        <span className="font-serif text-xl md:text-2xl font-bold tracking-wide text-[#143D2B]">
+        <span className="font-serif text-lg md:text-xl font-bold tracking-wide text-[#143D2B]">
           HOME STAR
         </span>
-        <span className="text-[10px] md:text-xs font-semibold tracking-[0.2em] text-[#B8902E] uppercase">
+        <span className="text-[9px] md:text-[10px] font-semibold tracking-[0.2em] text-[#B8902E] uppercase">
           Housing India Pvt. Ltd.
         </span>
       </div>
