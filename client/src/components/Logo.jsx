@@ -33,7 +33,7 @@ export default function Logo({ variant = "nav", className = "" }) {
       <img
         src="/logo.jpeg"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-11 md:h-12 max-h-full w-auto object-contain mix-blend-multiply"
+        className="h-14 md:h-16 max-h-full w-auto object-contain mix-blend-multiply"
       />
       <div className="hidden sm:flex flex-col leading-tight">
         <span className="font-serif text-lg md:text-xl font-bold tracking-wide text-[#143D2B]">
