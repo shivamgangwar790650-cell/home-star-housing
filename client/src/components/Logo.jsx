@@ -4,11 +4,11 @@ export default function Logo({ variant = "nav", className = "" }) {
   if (variant === "hero") {
     return (
       <div className={`flex flex-col items-center justify-center ${className}`}>
-        <div className="bg-[#FBFBF9]/95 px-6 py-4 rounded-2xl shadow-xl border border-[#B8902E]/40">
+        <div className="bg-transparent p-0">
           <img
-            src="/logo.jpeg"
+            src="/logo.png"
             alt="Home Star Housing India Pvt. Ltd."
-            className="h-28 sm:h-36 md:h-44 w-auto object-contain mx-auto mix-blend-multiply"
+            className="h-28 sm:h-36 md:h-44 w-auto object-contain mx-auto "
           />
         </div>
       </div>
@@ -19,7 +19,7 @@ export default function Logo({ variant = "nav", className = "" }) {
     return (
       <div className={`inline-block bg-white p-2.5 rounded-xl shadow-sm ${className}`}>
         <img
-          src="/logo.jpeg"
+          src="/logo.png"
           alt="Home Star Housing India Pvt. Ltd."
           className="h-14 w-auto object-contain"
         />
@@ -31,9 +31,9 @@ export default function Logo({ variant = "nav", className = "" }) {
   return (
     <div className={`flex items-center gap-2.5 shrink-0 max-h-full ${className}`}>
       <img
-        src="/logo.jpeg"
+        src="/logo.png"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-14 md:h-16 max-h-full w-auto object-contain mix-blend-multiply"
+        className="h-14 md:h-16 max-h-full w-auto object-contain "
       />
       <div className="hidden sm:flex flex-col leading-tight">
         <span className="font-serif text-lg md:text-xl font-bold tracking-wide text-[#143D2B]">
