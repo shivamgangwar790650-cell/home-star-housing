@@ -235,7 +235,9 @@ export default function Home() {
               <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">Budget</label>
               <select
                 value={budgetFilter}
-                onChange={(e) =>
+                onChange={(e) => setBudgetFilter(e.target.value)}
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+              >
                 <option value="All">Any Budget</option>
                 <option value="3500000">Up to ₹35 Lakh</option>
                 <option value="5000000">Up to ₹50 Lakh</option>
@@ -252,7 +254,9 @@ export default function Home() {
               <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">BHK</label>
               <select
                 value={bhkFilter}
-                onChange={(e) =>
+                onChange={(e) => setBhkFilter(e.target.value)}
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
+              >
                 <option value="All">All Configurations</option>
                 <option value="1BHK">1 BHK</option>
                 <option value="2BHK">2 BHK</option>
