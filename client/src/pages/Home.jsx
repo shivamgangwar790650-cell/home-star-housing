@@ -239,14 +239,14 @@ export default function Home() {
                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               >
                 <option value="All">Any Budget</option>
-                <option value="3500000">Up to ₹35 Lakh</option>
-                <option value="5000000">Up to ₹50 Lakh</option>
-                <option value="7500000">Up to ₹75 Lakh</option>
-                <option value="10000000">Up to ₹1 Cr</option>
-                <option value="12500000">Up to ₹1.25 Cr</option>
-                <option value="15000000">Up to ₹1.50 Cr</option>
-                <option value="20000000">Up to ₹2 Cr</option>
-                <option value="999000000">₹2 Cr+</option>
+                <option value="3500000">Up to â‚¹35 Lakh</option>
+                <option value="5000000">Up to â‚¹50 Lakh</option>
+                <option value="7500000">Up to â‚¹75 Lakh</option>
+                <option value="10000000">Up to â‚¹1 Cr</option>
+                <option value="12500000">Up to â‚¹1.25 Cr</option>
+                <option value="15000000">Up to â‚¹1.50 Cr</option>
+                <option value="20000000">Up to â‚¹2 Cr</option>
+                <option value="999000000">â‚¹2 Cr+</option>
               </select>
             </div>
 
