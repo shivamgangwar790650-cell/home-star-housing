@@ -235,13 +235,16 @@ export default function Home() {
               <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">Budget</label>
               <select
                 value={budgetFilter}
-                onChange={(e) => setBudgetFilter(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
-              >
-                <option value="All">Any budget</option>
-                <option value="7000000">Up to \u20B970 Lakh</option>
-                <option value="8500000">Up to \u20B985 Lakh</option>
-                <option value="10500000">Up to \u20B91.05 Cr</option>
+                onChange={(e) =>
+                <option value="All">Any Budget</option>
+                <option value="3500000">Up to ₹35 Lakh</option>
+                <option value="5000000">Up to ₹50 Lakh</option>
+                <option value="7500000">Up to ₹75 Lakh</option>
+                <option value="10000000">Up to ₹1 Cr</option>
+                <option value="12500000">Up to ₹1.25 Cr</option>
+                <option value="15000000">Up to ₹1.50 Cr</option>
+                <option value="20000000">Up to ₹2 Cr</option>
+                <option value="999000000">₹2 Cr+</option>
               </select>
             </div>
 
@@ -249,13 +252,14 @@ export default function Home() {
               <label className="block text-[11px] font-bold uppercase text-gray-500 mb-1">BHK</label>
               <select
                 value={bhkFilter}
-                onChange={(e) => setBhkFilter(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
-              >
-                <option value="All">All BHK</option>
+                onChange={(e) =>
+                <option value="All">All Configurations</option>
+                <option value="1BHK">1 BHK</option>
                 <option value="2BHK">2 BHK</option>
+                <option value="2BHK + Study">2 BHK + Study</option>
                 <option value="3BHK">3 BHK</option>
-                <option value="4BHK">4 BHK</option>
+                <option value="3BHK + Study">3 BHK + Study</option>
+                <option value="Study">Study Room</option>
               </select>
             </div>
 
