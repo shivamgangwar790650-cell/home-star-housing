@@ -3,18 +3,18 @@ const mongoose = require('mongoose');
 const Project = require('../models/Project');
 
 const projects = [
-  'Amrapali Verona Heights',
-  'Adarsh Yojna',
-  'Dream Valley 2',
-  'Amrapali Golf Homes',
-  'Kingswood',
-  'Centurian Terrace Garden',
-  'Centurian Property Garden',
-  'Centurian Tropical Garden',
-  'Centurian Low Rise',
-  'Centurian O2 Valley',
-  'Amrapali Leisure Valley',
-  'Amrapali River View',
+  { name: 'Amrapali Verona Heights', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Adarsh Yojna', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Dream Valley 2', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Amrapali Golf Homes', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Kingswood', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Centurian Terrace Garden', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Centurian Property Garden', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Centurian Tropical Garden', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Centurian Low Rise', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Centurian O2 Valley', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Amrapali Leisure Valley', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Amrapali River View', location: 'Greater Noida West', startingRate: 6500 },
 ];
 
 async function seedProjects() {
@@ -25,11 +25,11 @@ async function seedProjects() {
   await Project.deleteMany({});
 
   // Insert only the 12 selected projects
-  await Project.insertMany(projects.map((name) => ({ name })));
+  await Project.insertMany(projects);
 
   const total = await Project.countDocuments();
   console.log(`Done! Total projects in DB: ${total}`);
-  console.log(projects);
+  console.log(projects.map((p) => p.name));
   await mongoose.disconnect();
 }
 
