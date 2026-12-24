@@ -239,14 +239,14 @@ export default function Home() {
                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               >
                 <option value="All">Any Budget</option>
-                <option value="3500000">Up to â‚¹35 Lakh</option>
-                <option value="5000000">Up to â‚¹50 Lakh</option>
-                <option value="7500000">Up to â‚¹75 Lakh</option>
-                <option value="10000000">Up to â‚¹1 Cr</option>
-                <option value="12500000">Up to â‚¹1.25 Cr</option>
-                <option value="15000000">Up to â‚¹1.50 Cr</option>
-                <option value="20000000">Up to â‚¹2 Cr</option>
-                <option value="999000000">â‚¹2 Cr+</option>
+                <option value="3500000">Up to Ã¢â€šÂ¹35 Lakh</option>
+                <option value="5000000">Up to Ã¢â€šÂ¹50 Lakh</option>
+                <option value="7500000">Up to Ã¢â€šÂ¹75 Lakh</option>
+                <option value="10000000">Up to Ã¢â€šÂ¹1 Cr</option>
+                <option value="12500000">Up to Ã¢â€šÂ¹1.25 Cr</option>
+                <option value="15000000">Up to Ã¢â€šÂ¹1.50 Cr</option>
+                <option value="20000000">Up to Ã¢â€šÂ¹2 Cr</option>
+                <option value="999000000">Ã¢â€šÂ¹2 Cr+</option>
               </select>
             </div>
 
@@ -451,12 +451,12 @@ export default function Home() {
                       View Units
                     </button>
                     <a
-                      href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(`Please share brochure and floor plan PDF for ${proj.name}`)}`}
+                      href={proj.brochureUrl || `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(`Please share brochure and floor plan PDF for ${proj.name}`)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="w-full border border-[#c69c3d] text-[#143d2b] text-xs font-bold py-2 rounded-lg flex items-center justify-center gap-1 hover:bg-[#c69c3d]/10"
                     >
-                      <FileText className="w-3.5 h-3.5" /> Request Brochure PDF
+                      <FileText className="w-3.5 h-3.5" /> {proj.brochureUrl ? "View Brochure PDF" : "Request Brochure PDF"}
                     </a>
                   </div>
                 </div>
