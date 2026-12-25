@@ -201,11 +201,11 @@ export default function Home() {
             Find your dream home in Greater Noida West
           </h1>
           <p className="mt-3 text-[#e5dec9] text-base sm:text-lg max-w-xl">
-            {properties.length} listed resale homes across {projects.length || 4} premium projects. Find property from â‚¹20 Lakh up to â‚¹10 Cr+. Transparent pricing, direct WhatsApp enquiry.
+            {properties.length} listed resale homes across {projects.length || 4} premium projects. Find property from Ã¢â€šÂ¹20 Lakh up to Ã¢â€šÂ¹10 Cr+. Transparent pricing, direct WhatsApp enquiry.
           </p>
             <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 rounded-full bg-[#B8902E]/25 border border-[#D4AF37] text-[#F6E27A] text-sm sm:text-base font-bold tracking-wide shadow-md">
-              <span>★</span>
-              <span>Find property from ₹20 Lakh up to ₹10 Cr+</span>
+              <span>â˜…</span>
+              <span>Find property from â‚¹20 Lakh up to â‚¹10 Cr+</span>
             </div>
 
           {/* Search Bar */}
@@ -243,17 +243,17 @@ export default function Home() {
                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               >
                 <option value="All">Any Budget</option>
-                <option value="2000000">Up to â‚¹20 Lakh</option>
-                <option value="3500000">Up to â‚¹35 Lakh</option>
-                <option value="5000000">Up to â‚¹50 Lakh</option>
-                <option value="7500000">Up to â‚¹75 Lakh</option>
-                <option value="10000000">Up to â‚¹1 Cr</option>
-                <option value="15000000">Up to â‚¹1.50 Cr</option>
-                <option value="20000000">Up to â‚¹2 Cr</option>
-                <option value="30000000">Up to â‚¹3 Cr</option>
-                <option value="50000000">Up to â‚¹5 Cr</option>
-                <option value="100000000">Up to â‚¹10 Cr</option>
-                <option value="9990000000">â‚¹10 Cr+</option>
+                <option value="2000000">Up to Ã¢â€šÂ¹20 Lakh</option>
+                <option value="3500000">Up to Ã¢â€šÂ¹35 Lakh</option>
+                <option value="5000000">Up to Ã¢â€šÂ¹50 Lakh</option>
+                <option value="7500000">Up to Ã¢â€šÂ¹75 Lakh</option>
+                <option value="10000000">Up to Ã¢â€šÂ¹1 Cr</option>
+                <option value="15000000">Up to Ã¢â€šÂ¹1.50 Cr</option>
+                <option value="20000000">Up to Ã¢â€šÂ¹2 Cr</option>
+                <option value="30000000">Up to Ã¢â€šÂ¹3 Cr</option>
+                <option value="50000000">Up to Ã¢â€šÂ¹5 Cr</option>
+                <option value="100000000">Up to Ã¢â€šÂ¹10 Cr</option>
+                <option value="9990000000">Ã¢â€šÂ¹10 Cr+</option>
               </select>
             </div>
 
@@ -557,7 +557,16 @@ export default function Home() {
               <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Floor</span><span className="font-semibold">{selectedUnit.floor}</span></div>
               <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Area</span><span className="font-semibold">{selectedUnit.areaSqFt} sq ft</span></div>
               <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Rate</span><span className="font-semibold">{INR(selectedUnit.ratePerSqFt)} / sq ft</span></div>
-              <div className="flex justify-between text-base pt-1"><span className="font-bold text-[#143d2b]">Total Price</span><span className="font-extrabold text-[#143d2b]">{INR(selectedUnit.totalPrice)}</span></div>
+              <div className="flex justify-between border-b pb-2"><span className="text-gray-500">Transfer Charges</span><span className="font-semibold">{selectedUnit.transferCharges === 'Yes' ? 'Yes' : 'No'}</span></div>
+              <div className="flex justify-between items-center text-base pt-1">
+                <div>
+                  <span className="font-bold text-[#143d2b]">Total Price</span>
+                  <div className="text-xs font-semibold text-gray-500">
+                    {selectedUnit.transferCharges === 'Yes' ? '(Exclusive of Transfer Charges)' : '(All Inclusive)'}
+                  </div>
+                </div>
+                <span className="font-extrabold text-[#143d2b]">{INR(selectedUnit.totalPrice)}</span>
+              </div>
               <a
                 href={enquiryLink(selectedUnit)}
                 target="_blank"

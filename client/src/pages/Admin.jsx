@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, ArrowLeft, ShieldCheck } from 'lucide-react';
 import API from '../api';
@@ -25,6 +25,7 @@ export default function Admin() {
     areaSqFt: '',
     ratePerSqFt: '',
     status: 'Available',
+    transferCharges: 'No',
   });
 
   const loadData = async () => {
@@ -171,6 +172,7 @@ export default function Admin() {
                 <th className="p-3">Area</th>
                 <th className="p-3">Rate</th>
                 <th className="p-3">Total</th>
+                <th className="p-3">Transfer</th>
                 <th className="p-3">Status</th>
                 <th className="p-3 text-right">Action</th>
               </tr>
@@ -185,6 +187,7 @@ export default function Admin() {
                   <td className="p-3">{p.areaSqFt} ft&sup2;</td>
                   <td className="p-3">{INR(p.ratePerSqFt)}</td>
                   <td className="p-3 font-bold">{INR(p.totalPrice)}</td>
+                  <td className="p-3 text-xs font-semibold">{p.transferCharges === "Yes" ? "Yes (Excl.)" : "No (Incl.)"}</td>
                   <td className="p-3"><span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#143d2b]/10 text-[#143d2b]">{p.status}</span></td>
                   <td className="p-3 text-right">
                     <button onClick={() => handleDelete(p._id)} className="text-red-600 hover:bg-red-50 p-1.5 rounded-lg">
