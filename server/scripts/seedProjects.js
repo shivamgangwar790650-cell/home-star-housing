@@ -14,6 +14,7 @@ const projects = [
   { name: 'Centurian O2 Valley', location: 'Greater Noida West', startingRate: 6500 },
   { name: 'Amrapali Leisure Valley', location: 'Greater Noida West', startingRate: 6500 },
   { name: 'Amrapali River View', location: 'Greater Noida West', startingRate: 6500 },
+  { name: 'Amrapali Leisure Park', location: 'Greater Noida West', startingRate: 6500 },
 ];
 
 async function seedProjects() {
