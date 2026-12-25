@@ -8,7 +8,7 @@ export default function Logo({ variant = "nav", className = "" }) {
           <img
             src="/logo.png"
             alt="Home Star Housing India Pvt. Ltd."
-            className="h-28 sm:h-36 md:h-44 w-auto object-contain mx-auto "
+            className="h-36 sm:h-44 md:h-56 w-auto object-contain mx-auto"
           />
         </div>
       </div>
@@ -21,25 +21,24 @@ export default function Logo({ variant = "nav", className = "" }) {
         <img
           src="/logo.png"
           alt="Home Star Housing India Pvt. Ltd."
-          className="h-14 w-auto object-contain"
+          className="h-16 w-auto object-contain"
         />
       </div>
     );
   }
 
-  // Default: proportional navbar logo constrained to fit strictly inside navbar
   return (
-    <div className={`flex items-center gap-2.5 shrink-0 max-h-full ${className}`}>
+    <div className={`flex items-center gap-3 shrink-0 max-h-full ${className}`}>
       <img
         src="/logo.png"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-14 md:h-16 max-h-full w-auto object-contain "
+        className="h-16 md:h-20 max-h-full w-auto object-contain"
       />
       <div className="hidden sm:flex flex-col leading-tight">
-        <span className="font-serif text-lg md:text-xl font-bold tracking-wide text-[#143D2B]">
+        <span className="font-serif text-xl md:text-2xl font-bold tracking-wide text-[#143D2B]">
           HOME STAR
         </span>
-        <span className="text-[9px] md:text-[10px] font-semibold tracking-[0.2em] text-[#B8902E] uppercase">
+        <span className="text-[10px] md:text-[11px] font-semibold tracking-[0.2em] text-[#B8902E] uppercase">
           Housing India Pvt. Ltd.
         </span>
       </div>

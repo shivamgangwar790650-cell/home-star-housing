@@ -125,9 +125,9 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-[#f8f6f0]">
       {/* Header */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#e5dec9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-24 flex items-center justify-between gap-4">
           <a href="#buy" className="flex items-center gap-2 shrink-0">
-            <Logo className="h-10" />
+            <Logo className="h-16 md:h-20" />
           </a>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-[#143d2b]">
@@ -188,9 +188,9 @@ export default function Home() {
       <section className="relative bg-gradient-to-br from-[#143d2b] via-[#1a4d36] to-[#0e2c1f] text-white py-16 px-4 relative overflow-hidden">
         <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-8 xl:right-20 top-6 xl:top-8 z-0">
           <img
-            src="/logo.jpeg"
+            src="/logo.png"
             alt="Home Star Housing India Pvt. Ltd."
-            className="h-44 xl:h-52 w-auto object-contain rounded-2xl shadow-2xl border border-[#B8902E]/40 bg-[#FBFBF9]/95 p-2.5"
+            className="h-36 sm:h-44 md:h-56 w-auto object-contain"
           />
         </div>
         <div className="max-w-7xl mx-auto">
