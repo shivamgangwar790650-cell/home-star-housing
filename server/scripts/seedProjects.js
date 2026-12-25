@@ -9,7 +9,6 @@ const projects = [
   { name: 'Amrapali Golf Homes', location: 'Greater Noida West', startingRate: 6500 },
   { name: 'Kingswood', location: 'Greater Noida West', startingRate: 6500 },
   { name: 'Centurian Terrace Garden', location: 'Greater Noida West', startingRate: 6500 },
-  { name: 'Centurian Property Garden', location: 'Greater Noida West', startingRate: 6500 },
   { name: 'Centurian Tropical Garden', location: 'Greater Noida West', startingRate: 6500 },
   { name: 'Centurian Low Rise', location: 'Greater Noida West', startingRate: 6500 },
   { name: 'Centurian O2 Valley', location: 'Greater Noida West', startingRate: 6500 },
