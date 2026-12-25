@@ -265,12 +265,25 @@ export default function Home() {
                 className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#143d2b]"
               >
                 <option value="All">All Configurations</option>
-                <option value="1BHK">1 BHK</option>
-                <option value="2BHK">2 BHK</option>
-                <option value="2BHK + Study">2 BHK + Study</option>
-                <option value="3BHK">3 BHK</option>
-                <option value="3BHK + Study">3 BHK + Study</option>
-                <option value="Study">Study Room</option>
+                <optgroup label="Apartments">
+                  <option value="1BHK">1 BHK</option>
+                  <option value="2BHK">2 BHK</option>
+                  <option value="3BHK">3 BHK</option>
+                  <option value="3BHK + Servant Room">3 BHK + Servant Room</option>
+                  <option value="4BHK">4 BHK</option>
+                  <option value="4BHK + Servant Room">4 BHK + Servant Room</option>
+                  <option value="5 Bedroom">5 Bedroom</option>
+                </optgroup>
+                <optgroup label="Villas">
+                  <option value="2BHK Villa">2 BHK Villa</option>
+                  <option value="3BHK Villa">3 BHK Villa</option>
+                  <option value="4BHK Villa">4 BHK Villa</option>
+                  <option value="5BHK Villa">5 BHK Villa</option>
+                </optgroup>
+                <optgroup label="Luxury & Others">
+                  <option value="Farm House">Farm House</option>
+                  <option value="Penthouse">Penthouse</option>
+                </optgroup>
               </select>
             </div>
 
