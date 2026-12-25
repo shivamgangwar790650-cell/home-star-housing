@@ -27,13 +27,13 @@ export default function Logo({ variant = "nav", className = "" }) {
     );
   }
 
-  // Professional oversized navbar logo (scales cleanly inside h-24 navbar without breaking layout)
+  // Clean navbar logo with zero clipping
   return (
-    <div className={`flex items-center shrink-0 overflow-hidden h-20 md:h-24 ${className}`}>
+    <div className={`flex items-center shrink-0 ${className}`}>
       <img
         src="/logo.png"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-20 md:h-24 w-auto object-contain scale-110 origin-left"
+        className="h-16 md:h-20 w-auto object-contain"
       />
     </div>
   );
