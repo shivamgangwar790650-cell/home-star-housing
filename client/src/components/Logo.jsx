@@ -33,7 +33,7 @@ export default function Logo({ variant = "nav", className = "" }) {
       <img
         src="/logo.png"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-16 md:h-20 w-auto object-contain"
+        className="h-24 md:h-28 w-auto object-contain py-1"
       />
     </div>
   );
