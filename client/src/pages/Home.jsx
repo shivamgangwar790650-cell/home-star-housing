@@ -187,7 +187,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative bg-gradient-to-br from-[#143d2b] via-[#1a4d36] to-[#0e2c1f] text-white py-16 px-4 relative overflow-hidden">
         <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-8 xl:right-20 top-6 xl:top-8 z-0">
-          <img src="/logo.jpeg" alt="Home Star Housing India Pvt. Ltd." className="h-36 sm:h-44 w-auto object-contain rounded-2xl bg-white p-3 shadow-lg" />
+          <img src="/logo.jpeg" alt="Home Star Housing India Pvt. Ltd." className="h-44 sm:h-52 md:h-60 w-auto object-contain rounded-2xl bg-white p-4 shadow-xl" />
         </div>
         <div className="max-w-7xl mx-auto">
           <span className="inline-block bg-[#c69c3d]/20 border border-[#c69c3d]/50 text-[#f3d991] text-xs font-semibold px-3 py-1 rounded-full mb-4">

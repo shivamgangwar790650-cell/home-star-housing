@@ -8,7 +8,7 @@ export default function Logo({ variant = "nav", className = "" }) {
           <img
             src="/logo.jpeg"
             alt="Home Star Housing India Pvt. Ltd."
-            className="h-32 sm:h-40 md:h-48 w-auto object-contain mx-auto"
+            className="h-40 sm:h-48 md:h-56 w-auto object-contain mx-auto"
           />
         </div>
       </div>
