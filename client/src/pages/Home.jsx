@@ -125,7 +125,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-[#f8f6f0]">
       {/* Header */}
       <header className="sticky top-0 z-40 bg-white/98 backdrop-blur-md border-b border-[#e5dec9] shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-28 flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-6">
           <a href="#buy" className="flex items-center gap-2 shrink-0">
             <Logo />
           </a>

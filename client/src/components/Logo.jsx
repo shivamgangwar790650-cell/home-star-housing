@@ -27,15 +27,15 @@ export default function Logo({ variant = "nav", className = "" }) {
     );
   }
 
-  // Navbar logo with "A Unit of Richa Lifestyle" tagline below
+  // Professionally centered navbar logo + tight tagline
   return (
-    <div className={`flex flex-col items-center justify-center shrink-0 leading-none ${className}`}>
+    <div className={`flex flex-col items-center justify-center shrink-0 py-1 ${className}`}>
       <img
         src="/logo.png"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-20 md:h-22 w-auto object-contain"
+        className="h-14 md:h-16 w-auto object-contain"
       />
-      <span className="text-[10px] md:text-[11px] font-semibold tracking-[0.18em] text-[#B8902E] uppercase -mt-1">
+      <span className="text-[9px] md:text-[10px] font-bold tracking-[0.22em] text-[#B8902E] uppercase leading-none -mt-1">
         A Unit of Richa Lifestyle
       </span>
     </div>
