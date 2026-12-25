@@ -17,23 +17,23 @@ export default function Logo({ variant = "nav", className = "" }) {
 
   if (variant === "footer") {
     return (
-      <div className={`inline-block bg-white p-2.5 rounded-xl shadow-sm ${className}`}>
+      <div className={`inline-block bg-white p-3 rounded-xl shadow-sm ${className}`}>
         <img
           src="/logo.png"
           alt="Home Star Housing India Pvt. Ltd."
-          className="h-14 w-auto object-contain"
+          className="h-16 w-auto object-contain"
         />
       </div>
     );
   }
 
-  // Navbar: only the clean logo image, no duplicate bold text
+  // Professional oversized navbar logo (scales cleanly inside h-24 navbar without breaking layout)
   return (
-    <div className={`flex items-center shrink-0 ${className}`}>
+    <div className={`flex items-center shrink-0 overflow-hidden h-20 md:h-24 ${className}`}>
       <img
         src="/logo.png"
         alt="Home Star Housing India Pvt. Ltd."
-        className="h-14 md:h-16 w-auto object-contain"
+        className="h-20 md:h-24 w-auto object-contain scale-110 origin-left"
       />
     </div>
   );

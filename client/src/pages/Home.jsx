@@ -124,13 +124,13 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-[#f8f6f0]">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#e5dec9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-24 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-white/98 backdrop-blur-md border-b border-[#e5dec9] shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-6">
           <a href="#buy" className="flex items-center gap-2 shrink-0">
-            <Logo className="h-16 md:h-20" />
+            <Logo />
           </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-[#143d2b]">
+          <nav className="hidden md:flex items-center gap-8 text-[15px] font-semibold text-[#143d2b] tracking-wide">
             <a href="#buy" className="hover:text-[#c69c3d] transition">Buy</a>
             <a href="#projects" className="hover:text-[#c69c3d] transition">Projects</a>
             <a href="#sell" className="hover:text-[#c69c3d] transition">Sell</a>
