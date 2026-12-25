@@ -491,8 +491,12 @@ export default function Home() {
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 bg-[#c69c3d] text-[#0e2c1f] font-bold px-6 py-3 rounded-xl hover:bg-[#d8af4f] transition"
             >
-              <MessageCircle className="w-4 h-4" /> Send seller request +91 81787 99197
+              <MessageCircle className="w-4 h-4" /> Sale your flat +91 81787 99197
             </a>
+              <div className="mt-4 text-xs sm:text-sm text-[#e5dec9] space-y-1">
+                <div>Customer Care: <span className="font-bold text-white">+91 8178799197</span></div>
+                <div>Timing: <span className="font-semibold text-[#F6E27A]">10 AM to 6 PM (Tuesday Closed)</span></div>
+              </div>
           </div>
           <div className="bg-white/10 border border-white/20 rounded-2xl p-6 text-sm space-y-2">
             <div className="font-bold text-[#f3d991] mb-2">Your seller request will include:</div>
