@@ -6,6 +6,11 @@ import {
 } from 'lucide-react';
 import API from '../api';
 import Logo from '../components/Logo';
+import FeaturedDevelopers from '../components/FeaturedDevelopers';
+import EmiCalculator from '../components/EmiCalculator';
+import UpcomingProjects from '../components/UpcomingProjects';
+import LeadershipTeam from '../components/LeadershipTeam';
+import QueryWithUs from '../components/QueryWithUs';
 import HappyClients from '../components/HappyClients';
 import Footer from '../components/Footer';
 import AuthModal from '../components/AuthModal';
@@ -522,7 +527,12 @@ export default function Home() {
       </section>
 
       {/* Footer */}
+            <FeaturedDevelopers />
+      <EmiCalculator />
+      <UpcomingProjects />
+      <LeadershipTeam />
       <HappyClients />
+      <QueryWithUs />
 
       <Footer />
 
