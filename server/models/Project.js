@@ -1,13 +1,17 @@
-﻿const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
 const projectSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, unique: true, trim: true },
-    location: { type: String, default: 'Greater Noida West' },
-    startingRate: { type: Number, required: true },
+    name: { type: String, required: true, unique: true },
+    location: { type: String, default: '' },
+    developer: { type: String, default: '' },
+    startingRate: { type: Number, default: 0 },
+    areaRange: { type: String, default: '' },
+    description: { type: String, default: '' },
+    configurations: { type: [String], default: [] },
+    amenities: { type: [String], default: [] },
+    status: { type: String, default: 'Available' },
     brochureUrl: { type: String, default: '' },
-    floorPlanUrl: { type: String, default: '' },
-    imageUrl: { type: String, default: '' },
   },
   { timestamps: true }
 );
