@@ -171,8 +171,7 @@ export default function Footer() {
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C69C3D] shrink-0 mt-0.5" />
                 <span>
-                  Gaur City Mall, 12th Floor, Office No. 12105, Greater Noida
-                  West, Uttar Pradesh
+                  B-2, 002 Amrapli golf homes and kingswood Noida-Greater Noida Link Rd, Haibatpur, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201016
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
