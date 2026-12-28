@@ -9,6 +9,7 @@ import Logo from '../components/Logo';
 import FeaturedDevelopers from '../components/FeaturedDevelopers';
 import EmiCalculator from '../components/EmiCalculator';
 import UpcomingProjects from '../components/UpcomingProjects';
+import AboutHomeStar from '../components/AboutHomeStar';
 import LeadershipTeam from '../components/LeadershipTeam';
 import ReviewsSection from '../components/ReviewsSection';
 import QueryWithUs from '../components/QueryWithUs';
@@ -532,6 +533,7 @@ export default function Home() {
       {/* Footer */}
       <EmiCalculator />
       <UpcomingProjects />
+      <AboutHomeStar />
       <LeadershipTeam />
       <HappyClients />
       <ReviewsSection />
