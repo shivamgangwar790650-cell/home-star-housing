@@ -10,6 +10,7 @@ import FeaturedDevelopers from '../components/FeaturedDevelopers';
 import EmiCalculator from '../components/EmiCalculator';
 import UpcomingProjects from '../components/UpcomingProjects';
 import LeadershipTeam from '../components/LeadershipTeam';
+import ReviewsSection from '../components/ReviewsSection';
 import QueryWithUs from '../components/QueryWithUs';
 import HappyClients from '../components/HappyClients';
 import Footer from '../components/Footer';
@@ -533,6 +534,7 @@ export default function Home() {
       <UpcomingProjects />
       <LeadershipTeam />
       <HappyClients />
+      <ReviewsSection />
       <QueryWithUs />
 
       <Footer />
