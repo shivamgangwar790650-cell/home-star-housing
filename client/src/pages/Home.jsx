@@ -7,6 +7,7 @@ import {
 import API from '../api';
 import Logo from '../components/Logo';
 import HappyClients from '../components/HappyClients';
+import Footer from '../components/Footer';
 import AuthModal from '../components/AuthModal';
 
 const WHATSAPP_NUM = '918178799197';
@@ -523,37 +524,7 @@ export default function Home() {
       {/* Footer */}
       <HappyClients />
 
-      <footer className="mt-auto bg-[#0e2c1f] text-[#e5dec9] py-10 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
-          <Logo variant="footer" />
-        </div>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
-          <div>
-            <div className="font-extrabold text-white text-lg">Home Star Housing India Pvt. Ltd.</div>
-            <p className="mt-2 text-xs text-[#cbd5ce]">
-              Independent resale home marketplace for Greater Noida West. Prices and availability are subject to confirmation.
-            </p>
-          </div>
-          <div>
-            <div className="font-bold text-[#f3d991] mb-2">Explore</div>
-            <div className="space-y-1 text-xs">
-              <div><a href="#buy" className="hover:text-white">Buy Resale Homes</a></div>
-              <div><a href="#projects" className="hover:text-white">Our Projects</a></div>
-              <div><a href="#sell" className="hover:text-white">Sell Your Home</a></div>
-            </div>
-          </div>
-          <div>
-            <div className="font-bold text-[#f3d991] mb-2">Contact</div>
-            <div className="text-xs space-y-1">
-              <div>Gaur City Mall, 12th Floor, Office No. 12105, Greater Noida West</div>
-              <div>Phone / WhatsApp: +91 81787 99197</div>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto border-t border-white/10 mt-8 pt-4 text-xs text-center text-[#9eb0a5]">
-          &copy; 2026 Home Star Housing India Pvt. Ltd. All rights reserved.
-        </div>
-      </footer>
+      <Footer />
 
       {/* Unit Details Modal */}
       {selectedUnit && (
