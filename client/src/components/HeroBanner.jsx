@@ -13,10 +13,34 @@ import {
 
 const WHATSAPP_NUM = "918178799197";
 
+const tickerItems = [
+  "HOME STAR HOUSING INDIA PVT. LTD. · Greater Noida West",
+  "Verified Resale & Fresh Bookings · Techzone IV & Sector 4",
+  "Complimentary File & Documentation Guidance",
+  "Direct Buyer–Seller Coordination · +91 81787 99197",
+];
+
 export default function HeroBanner() {
+  const tickerTrack = [...tickerItems, ...tickerItems];
+
   return (
     <div id="home" className="w-full">
-      {/* Top Info & Welcome Strip (EMG Style) */}
+      <style>{`
+        @keyframes hsh-ticker {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-50%); }
+        }
+        .hsh-ticker-track {
+          display: flex;
+          width: max-content;
+          animation: hsh-ticker 28s linear infinite;
+        }
+        .hsh-ticker-wrap:hover .hsh-ticker-track {
+          animation-play-state: paused;
+        }
+      `}</style>
+
+      {/* 1. Top Info Bar */}
       <div className="bg-[#0e2c1f] text-emerald-100/90 text-[11px] sm:text-xs border-b border-[#C69C3D]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
@@ -26,7 +50,7 @@ export default function HeroBanner() {
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-[#C69C3D]" />
-              Mon–Sun · 10 AM–6 PM (Tue Closed)
+              10 AM – 6 PM (Tuesday Closed)
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -44,34 +68,34 @@ export default function HeroBanner() {
         </div>
       </div>
 
-      {/* Main EMG-Style Hero Section */}
+      {/* 2. Main Hero Section (EMG exact layout proportions) */}
       <section className="relative bg-[#143D2B] text-white overflow-hidden">
-        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#C69C3D]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#C69C3D]/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-0 w-[26rem] h-[26rem] rounded-full bg-emerald-400/10 blur-3xl" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Side: Welcome note + Headline + CTAs + 3 Stats */}
+            {/* Left Column */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#f3d991] bg-white/10 border border-[#C69C3D]/40 px-3.5 py-1.5 rounded-full mb-4">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#f3d991] bg-white/10 border border-[#C69C3D]/40 px-3.5 py-1.5 rounded-full mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
                 Happy New Year 2027 — Home Star Housing
               </div>
 
-              <p className="text-xs font-extrabold tracking-[0.22em] uppercase text-[#C69C3D]">
+              <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#C69C3D]">
                 Property Sale &amp; Purchase Specialists
               </p>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.1] mt-2">
-                Buy better.{" "}
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] mt-2">
+                Buy better.
+                <br />
                 <span className="text-[#f3d991]">Sell with confidence.</span>
               </h1>
 
               <p className="text-sm sm:text-base text-emerald-100/85 mt-4 max-w-xl leading-relaxed">
-                Home Star Housing specialises in property sale, purchase, resale, fresh bookings, and investment opportunities across Greater Noida West and Noida Extension.
+                Home Star Housing specialises in property sale, purchase, resale, fresh bookings and investment opportunities across Greater Noida West and Noida Extension.
               </p>
 
-              {/* CTAs */}
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
@@ -96,7 +120,6 @@ export default function HeroBanner() {
                 </button>
               </div>
 
-              {/* 3 Trust Counters (EMG Style) */}
               <div className="mt-9 pt-7 border-t border-white/15 grid grid-cols-3 gap-4 max-w-md">
                 <div>
                   <p className="text-2xl sm:text-3xl font-extrabold text-[#f3d991]">
@@ -111,7 +134,7 @@ export default function HeroBanner() {
                     10+
                   </p>
                   <p className="text-[11px] sm:text-xs text-emerald-100/80 mt-0.5">
-                    Years of expertise
+                    Top developers
                   </p>
                 </div>
                 <div>
@@ -125,7 +148,7 @@ export default function HeroBanner() {
               </div>
             </div>
 
-            {/* Right Side: START HERE Card (EMG Style) */}
+            {/* Right Column: START HERE Card */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl bg-[#faf8f3] text-[#143D2B] p-6 sm:p-7 shadow-2xl border-2 border-[#C69C3D]/50">
                 <span className="text-[11px] font-extrabold tracking-[0.22em] uppercase text-[#B8902E]">
@@ -221,6 +244,21 @@ export default function HeroBanner() {
           </div>
         </div>
       </section>
+
+      {/* 3. Thin Bottom Ticker Strip (EMG Partner Strip equivalent) */}
+      <div className="hsh-ticker-wrap bg-[#0e2c1f] border-y border-[#C69C3D]/30 py-2.5 overflow-hidden">
+        <div className="hsh-ticker-track gap-10">
+          {tickerTrack.map((item, idx) => (
+            <span
+              key={idx}
+              className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#f3d991] whitespace-nowrap inline-flex items-center gap-3"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C69C3D]" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
