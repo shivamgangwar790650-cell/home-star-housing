@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import API from '../api';
 import Logo from '../components/Logo';
+import HeroBanner from '../components/HeroBanner';
 import FeaturedDevelopers from '../components/FeaturedDevelopers';
 import EmiCalculator from '../components/EmiCalculator';
 import UpcomingProjects from '../components/UpcomingProjects';
@@ -305,6 +306,7 @@ export default function Home() {
       </section>
 
       {/* Inventory Grid */}
+      <HeroBanner />
       <FeaturedDevelopers />
 
       <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full relative overflow-hidden">
