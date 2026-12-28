@@ -34,6 +34,38 @@ const testimonials = [
     feedback:
       "Best advisory for resale apartments in Techzone IV. They shortlisted genuine options quickly and helped us close the deal at the right market rate.",
   },
+  {
+    name: "Anjali Singh",
+    role: "Bought 2 BHK in Amrapali Kingswood",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+    rating: 5,
+    feedback:
+      "Super smooth experience from first call to registry. They showed us verified units only, which saved a lot of time for our family.",
+  },
+  {
+    name: "Vikram Malhotra",
+    role: "Bought 3 BHK in Amrapali Leisure Park",
+    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
+    rating: 5,
+    feedback:
+      "Genuine market rates and zero pressure tactics. Their knowledge of Techzone IV societies and NBCC projects is really impressive.",
+  },
+  {
+    name: "Meenakshi Joshi",
+    role: "Bought 2 BHK in Centurian O2 Valley",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+    rating: 5,
+    feedback:
+      "As first-time buyers we had many doubts, and the Home Star Housing team patiently guided us through every step including paperwork and transfer.",
+  },
+  {
+    name: "Rohit Bansal",
+    role: "Bought 3 BHK in Adarsh Awas Yojna",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
+    rating: 5,
+    feedback:
+      "Honest advice and quick WhatsApp updates throughout the process. Highly recommended if you are looking for resale flats in Greater Noida West.",
+  },
 ];
 
 export default function HappyClients() {
