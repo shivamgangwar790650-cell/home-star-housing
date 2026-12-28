@@ -493,43 +493,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Sell Section */}
-      <section id="sell" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 w-full relative overflow-hidden">
-        <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-8 xl:right-20 top-6 xl:top-8 z-0">
-          
-        </div>
-        <div className="bg-[#143d2b] text-white rounded-3xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <span className="text-[#f3d991] text-xs font-bold uppercase tracking-wider">Sell your home</span>
-            <h2 className="text-3xl font-extrabold mt-2">List your property for resale</h2>
-            <p className="text-[#e5dec9] mt-3 text-sm leading-relaxed">
-              Own a flat in Greater Noida West and want to sell? Send us your details on WhatsApp &mdash; our team will guide you through valuation and listing.
-            </p>
-            <a
-              href={sellerLink}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 bg-[#c69c3d] text-[#0e2c1f] font-bold px-6 py-3 rounded-xl hover:bg-[#d8af4f] transition"
-            >
-              <MessageCircle className="w-4 h-4" /> Sale your flat +91 81787 99197
-            </a>
-              <div className="mt-4 text-xs sm:text-sm text-[#e5dec9] space-y-1">
-                <div>Customer Care: <span className="font-bold text-white">+91 8178799197</span></div>
-                <div>Timing: <span className="font-semibold text-[#F6E27A]">10 AM to 6 PM (Tuesday Closed)</span></div>
-              </div>
-          </div>
-          <div className="bg-white/10 border border-white/20 rounded-2xl p-6 text-sm space-y-2">
-            <div className="font-bold text-[#f3d991] mb-2">Your seller request will include:</div>
-            <div>&bull; Project name</div>
-            <div>&bull; Unit &amp; floor</div>
-            <div>&bull; Configuration (BHK)</div>
-            <div>&bull; Area (sq ft)</div>
-            <div>&bull; Expected rate (Rs/sq ft)</div>
-            <div className="text-xs text-[#e5dec9] pt-2">Opens WhatsApp prefilled to +91 81787 99197. No login required.</div>
-          </div>
-        </div>
-      </section>
-
       {/* Footer */}
       <EmiCalculator />
       <UpcomingProjects />
