@@ -180,14 +180,32 @@ const projects = [
   },
   {
     name: 'Adarsh Yojna',
-    location: 'Techzone IV, Greater Noida West',
-    developer: 'Amrapali Group / NBCC',
+    location: 'Plot No. GH 01 A, Techzone IV, Greater Noida West',
+    developer: 'NBCC (India) Limited / Aspire',
+    areaRange: '975 - 1,300 sq.ft.',
+    description: '4.4-acre high-rise residential township in Techzone IV, Greater Noida West. Supreme Court monitored housing project executed through NBCC (India) Limited.',
+    configurations: [
+      '2 BHK + 2 T (975 sq.ft.)',
+      '2 BHK + 2 T (1,000 sq.ft.)',
+      '2 BHK + 2 T + Study (1,100 sq.ft.)',
+      '3 BHK + 2 T (1,220 sq.ft.)',
+      '3 BHK + 2 T (1,300 sq.ft.)'
+    ],
+    amenities: ['Clubhouse', 'Gymnasium', 'Cafeteria', 'Badminton Court', 'Lawn Tennis Court', 'Basketball Court', 'Cycling Track', 'Swimming Pool', 'Cricket Pitch', 'Kids Play Area', 'Indoor Games Room', 'Landscaped Garden'],
     status: 'Available'
   },
   {
     name: 'Centurian Low Rise',
-    location: 'Techzone IV, Greater Noida West',
+    location: 'Plot No. GH-05, Techzone IV, Greater Noida West',
     developer: 'Amrapali Group / NBCC',
+    areaRange: '1,055 - 1,675 sq.ft.',
+    description: 'G+4 low-rise residences at Amrapali Centurian Park featuring palm plaza, jogging track, club house, pool, and landscaped lawns.',
+    configurations: [
+      '2 BHK + 2 T + Store G+4 (1,055 sq.ft.)',
+      '3 BHK + 3 T + Store G+4 (1,535 sq.ft.)',
+      '3 BHK + 4 T + Servant G+4 (1,675 sq.ft.)'
+    ],
+    amenities: ['Palm Plaza', 'Jogging Track', 'Lawn', 'Water Tunnel with Jets', 'Yoga / Meditation Area', 'Skating Rink', 'Basketball Court', 'Lawn Tennis', "Children's Play Area", 'Club House', 'Pool', 'Outdoor Gathering Area', 'Cricket Net'],
     status: 'Available'
   }
 ];
