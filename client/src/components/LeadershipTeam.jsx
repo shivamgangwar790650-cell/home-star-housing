@@ -9,7 +9,7 @@ const leaders = [
     bio: "Leading Home Star Housing India Pvt. Ltd. with a commitment to transparent resale pricing, verified property documentation, and dedicated client guidance across Greater Noida West.",
   },
   {
-    name: "Advisory & Sales Team",
+    name: "Sam",
     role: "Resale & Investment Specialists",
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80",
     bio: "Local Techzone IV experts assisting families and investors with shortlisted site visits, fair market valuation, and smooth buyer–seller coordination.",
