@@ -71,6 +71,7 @@ const CARDS = [
     step: "05",
     badge: "Pre-Leased & Resale",
     title: "Commercial Resale",
+    image: "/commercial-resale-logos.png",
     desc: "Ready shops, pre-leased commercial assets, and offices with immediate rental yield.",
     icon: Briefcase,
     cta: "View Options",
