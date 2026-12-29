@@ -150,6 +150,12 @@ export default function Home() {
             >
               Shortlist ({shortlist.length})
             </button>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1.5 bg-[#143D2B] text-[#f3d991] hover:bg-[#0e2c1f] border border-[#C69C3D]/60 text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition"
+            >
+              CRM Login
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
