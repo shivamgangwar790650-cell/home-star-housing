@@ -143,18 +143,20 @@ export default function UpcomingProjects() {
                       ))}
                     </div>
                   ) : (
-                    {card.image && (
-                  <div className="mb-4 rounded-xl overflow-hidden border border-[#e5dec9] bg-white">
-                    <img
-                      src={card.image}
-                      alt={card.title}
-                      className="w-full h-36 object-contain p-1.5 block"
-                    />
-                  </div>
-                )}
-                <p className="text-xs text-gray-600 mt-3 leading-relaxed">
-                      {card.desc}
-                    </p>
+                    <>
+                      {card.image && (
+                        <div className="mt-3 rounded-xl overflow-hidden border border-[#e5dec9] bg-white">
+                          <img
+                            src={card.image}
+                            alt={card.title}
+                            className="w-full h-36 object-contain p-1.5 block"
+                          />
+                        </div>
+                      )}
+                      <p className="text-xs text-gray-600 mt-3 leading-relaxed">
+                        {card.desc}
+                      </p>
+                    </>
                   )}
                 </div>
 
