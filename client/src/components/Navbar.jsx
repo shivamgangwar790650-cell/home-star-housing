@@ -57,7 +57,7 @@ export default function Navbar() {
           <div className="flex items-center gap-5">
             <span className="inline-flex items-center gap-1.5 text-white/90">
               <MapPin className="w-3.5 h-3.5 text-[#C69C3D]" />
-              Gaur City Mall, 12th Floor, Office No. 12105, Greater Noida West
+              B-2, 002 Amrapli golf homes and kingswood Noida-Greater Noida Link Rd, Haibatpur, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201016
             </span>
             <span className="inline-flex items-center gap-1.5 text-white/80">
               <Clock className="w-3.5 h-3.5 text-[#C69C3D]" />
@@ -168,7 +168,7 @@ export default function Navbar() {
             <div className="pb-3 mb-2 border-b border-[#e5dec9] flex items-center justify-between text-[11px] text-[#143D2B]">
               <span className="inline-flex items-center gap-1 font-semibold">
                 <MapPin className="w-3.5 h-3.5 text-[#C69C3D]" />
-                Gaur City Mall, 12th Floor, Office No. 12105, Greater Noida West
+                B-2, 002 Amrapli golf homes and kingswood Noida-Greater Noida Link Rd, Haibatpur, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201016
               </span>
               <a
                 href={`tel:+${WHATSAPP_NUM}`}
