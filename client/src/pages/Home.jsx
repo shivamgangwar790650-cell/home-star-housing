@@ -204,64 +204,75 @@ export default function Home() {
               return (
                 <div
                   key={p._id}
-                  className="bg-white rounded-2xl border border-[#e5dec9] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col"
+                  className="group bg-white rounded-2xl border border-[#e5dec9] overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#C69C3D] transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative h-40 bg-gradient-to-br from-[#1b4d37] to-[#0e2c1f] p-4 flex flex-col justify-between text-white">
-                    <div className="flex items-center justify-between">
-                      <span className="bg-[#c69c3d] text-[#0e2c1f] text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  {/* Executive Card Header */}
+                  <div className="relative h-44 bg-gradient-to-br from-[#1b4d37] via-[#143d2b] to-[#0b2319] p-5 flex flex-col justify-between text-white overflow-hidden">
+                    <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#C69C3D]/20 blur-2xl group-hover:scale-125 transition-transform duration-500" />
+                    <div className="relative z-10 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1 bg-[#C69C3D] text-[#0e2c1f] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
                         {p.status || 'Resale'}
                       </span>
                       <button
                         onClick={() => toggleShortlist(p._id)}
-                        className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition"
+                        className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm border border-white/20 flex items-center justify-center transition"
                         title="Save to shortlist"
                       >
-                        <Heart className={`w-4 h-4 ${saved ? 'fill-[#f3d991] text-[#f3d991]' : 'text-white'}`} />
+                        <Heart className={`w-4 h-4 transition ${saved ? 'fill-[#f3d991] text-[#f3d991] scale-110' : 'text-white'}`} />
                       </button>
                     </div>
-                    <div>
-                      <div className="text-xs text-[#e5dec9] flex items-center gap-1">
-                        <MapPin className="w-3 h-3 text-[#c69c3d]" /> {p.location}
+                    <div className="relative z-10">
+                      <div className="text-[11px] font-medium text-[#f3d991]/90 flex items-center gap-1 mb-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#C69C3D] shrink-0" />
+                        <span className="truncate">{p.location}</span>
                       </div>
-                      <div className="font-bold text-base truncate">{p.project}</div>
+                      <div className="font-serif font-bold text-lg leading-snug truncate">{p.project}</div>
                     </div>
                   </div>
 
+                  {/* Card Body */}
                   <div className="p-5 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-extrabold text-[#143d2b] text-lg">{p.unitRef}</span>
-                      <span className="bg-[#f8f6f0] border border-[#e5dec9] text-[#143d2b] text-xs font-bold px-2.5 py-1 rounded-md">
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="font-extrabold text-[#143d2b] text-lg tracking-tight">{p.unitRef}</span>
+                      <span className="bg-[#FAF8F3] border border-[#e5dec9] text-[#143d2b] text-xs font-extrabold px-3 py-1 rounded-lg">
                         {p.bhk}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-center bg-[#f8f6f0] rounded-xl p-2.5 mb-4">
-                      <div>
-                        <div className="text-[10px] uppercase font-bold text-gray-500">Floor</div>
-                        <div className="text-sm font-bold text-[#143d2b]">{p.floor}</div>
+                    {/* Spec Strip */}
+                    <div className="grid grid-cols-3 divide-x divide-[#e5dec9] text-center bg-[#FAF8F3] border border-[#e5dec9]/80 rounded-xl py-3 px-1 mb-5">
+                      <div className="px-1">
+                        <div className="text-[10px] uppercase tracking-wider font-bold text-gray-500">Floor</div>
+                        <div className="text-sm font-extrabold text-[#143d2b] mt-0.5">{p.floor}</div>
                       </div>
-                      <div>
-                        <div className="text-[10px] uppercase font-bold text-gray-500">Area</div>
-                        <div className="text-sm font-bold text-[#143d2b]">{p.areaSqFt} ft&sup2;</div>
+                      <div className="px-1">
+                        <div className="text-[10px] uppercase tracking-wider font-bold text-gray-500">Area</div>
+                        <div className="text-sm font-extrabold text-[#143d2b] mt-0.5">{p.areaSqFt} ft&sup2;</div>
                       </div>
-                      <div>
-                        <div className="text-[10px] uppercase font-bold text-gray-500">Rate</div>
-                        <div className="text-sm font-bold text-[#143d2b]">{INR(p.ratePerSqFt)}</div>
-                      </div>
-                    </div>
-
-                    <div className="border-t border-gray-100 pt-3 mb-4">
-                      <div className="text-[11px] font-semibold text-gray-500">Total Price</div>
-                      <div className="text-2xl font-extrabold text-[#143d2b]">{INR(p.totalPrice)}</div>
-                      <div className="text-xs text-gray-500">
-                        {INR(p.ratePerSqFt)}/sq ft &times; {p.areaSqFt} sq ft
+                      <div className="px-1">
+                        <div className="text-[10px] uppercase tracking-wider font-bold text-gray-500">Rate</div>
+                        <div className="text-sm font-extrabold text-[#143d2b] mt-0.5">{INR(p.ratePerSqFt)}</div>
                       </div>
                     </div>
 
-                    <div className="mt-auto grid grid-cols-2 gap-2">
+                    {/* Pricing Callout */}
+                    <div className="border-t border-[#e5dec9]/70 pt-3.5 mb-5 flex items-end justify-between gap-2">
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider font-bold text-[#B8902E]">Total Price</div>
+                        <div className="text-2xl font-extrabold text-[#143d2b] leading-tight mt-0.5">{INR(p.totalPrice)}</div>
+                      </div>
+                      <div className="text-[11px] text-gray-500 text-right leading-tight">
+                        {INR(p.ratePerSqFt)}/sq ft
+                        <br />
+                        &times; {p.areaSqFt} sq ft
+                      </div>
+                    </div>
+
+                    {/* CTAs */}
+                    <div className="mt-auto grid grid-cols-2 gap-2.5">
                       <button
                         onClick={() => setSelectedUnit(p)}
-                        className="border border-[#143d2b] text-[#143d2b] font-semibold text-sm py-2 rounded-lg hover:bg-[#f8f6f0] transition"
+                        className="border border-[#143d2b]/30 hover:border-[#143d2b] text-[#143d2b] font-bold text-xs sm:text-sm py-2.5 rounded-xl hover:bg-[#FAF8F3] transition"
                       >
                         Details
                       </button>
@@ -269,9 +280,9 @@ export default function Home() {
                         href={enquiryLink(p)}
                         target="_blank"
                         rel="noreferrer"
-                        className="bg-[#143d2b] text-white font-semibold text-sm py-2 rounded-lg hover:bg-[#0e2c1f] transition flex items-center justify-center gap-1"
+                        className="bg-[#143d2b] hover:bg-[#0e2c1f] text-[#f3d991] font-extrabold text-xs sm:text-sm py-2.5 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-center gap-1.5"
                       >
-                        <MessageCircle className="w-3.5 h-3.5 text-[#c69c3d]" /> Enquire
+                        <MessageCircle className="w-3.5 h-3.5 text-[#C69C3D]" /> Enquire
                       </a>
                     </div>
                   </div>
@@ -283,33 +294,63 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="bg-white border-y border-[#e5dec9] py-12 px-4 sm:px-6 relative overflow-hidden">
-        <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-8 xl:right-20 top-6 xl:top-8 z-0">
-          
-        </div>
+      <section id="projects" className="bg-white border-y border-[#e5dec9] py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl font-extrabold text-[#143d2b] mb-2">Our Projects</h2>
-          <p className="text-sm text-gray-600 mb-6">Resale inventory across premium societies in Greater Noida West.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-[11px] font-extrabold tracking-[0.22em] uppercase text-[#B8902E] mb-2">
+              Featured Societies
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#143d2b]">
+              Our Projects
+            </h2>
+            <p className="text-sm text-gray-600 mt-2">
+              Verified resale inventory across premium residential societies in Greater Noida West.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {projects.map((proj) => {
               const count = properties.filter((u) => u.project === proj.name).length;
               return (
-                <div key={proj._id} className="bg-[#f8f6f0] border border-[#e5dec9] rounded-2xl p-5 flex flex-col justify-between">
+                <div
+                  key={proj._id}
+                  className="group h-full bg-[#FAF8F3] border border-[#e5dec9] hover:border-[#C69C3D] rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                >
                   <div>
-                    <Building2 className="w-7 h-7 text-[#c69c3d] mb-3" />
-                    <h3 className="font-bold text-[#143d2b] text-base">{proj.name}</h3>
-                    <p className="text-xs text-gray-600 mt-1">{proj.location}</p>
-                    <p className="text-sm font-bold text-[#143d2b] mt-3">
-                      {count} units from {INR(proj.startingRate)}/sq ft
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-11 h-11 rounded-xl bg-[#143d2b] text-[#f3d991] flex items-center justify-center group-hover:scale-105 transition">
+                        <Building2 className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-[#e5dec9] text-[#B8902E]">
+                        {count} {count === 1 ? 'Unit' : 'Units'}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif font-bold text-[#143d2b] text-lg leading-snug">
+                      {proj.name}
+                    </h3>
+                    <p className="text-xs text-gray-600 mt-1.5 flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#C69C3D] shrink-0" />
+                      <span className="truncate">{proj.location}</span>
                     </p>
+
+                    <div className="mt-4 pt-3 border-t border-[#e5dec9]/80">
+                      <p className="text-[10px] uppercase tracking-wider font-bold text-gray-500">
+                        Starting From
+                      </p>
+                      <p className="text-base font-extrabold text-[#143d2b] mt-0.5">
+                        {INR(proj.startingRate)}<span className="text-xs font-semibold text-gray-500">/sq ft</span>
+                      </p>
+                    </div>
                   </div>
-                  <div className="mt-4 flex flex-col gap-2">
+
+                  <div className="mt-5 flex flex-col gap-2">
                     <button
                       onClick={() => {
                         setProjectFilter(proj.name);
                         document.getElementById('buy')?.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className="w-full bg-[#143d2b] text-white text-xs font-bold py-2 rounded-lg hover:bg-[#0e2c1f]"
+                      className="w-full bg-[#143d2b] hover:bg-[#0e2c1f] text-[#f3d991] text-xs font-extrabold py-2.5 rounded-xl shadow-sm transition"
                     >
                       View Units
                     </button>
@@ -317,9 +358,10 @@ export default function Home() {
                       href={proj.brochureUrl || `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(`Please share brochure and floor plan PDF for ${proj.name}`)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-full border border-[#c69c3d] text-[#143d2b] text-xs font-bold py-2 rounded-lg flex items-center justify-center gap-1 hover:bg-[#c69c3d]/10"
+                      className="w-full bg-white border border-[#C69C3D]/70 hover:border-[#143d2b] text-[#143d2b] text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 hover:bg-[#f2ebda] transition"
                     >
-                      <FileText className="w-3.5 h-3.5" /> {proj.brochureUrl ? "View Brochure PDF" : "Request Brochure PDF"}
+                      <FileText className="w-3.5 h-3.5 text-[#B8902E]" />
+                      {proj.brochureUrl ? "View Brochure PDF" : "Request Brochure PDF"}
                     </a>
                   </div>
                 </div>
