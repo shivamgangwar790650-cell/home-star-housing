@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import {
   ShieldCheck,
   Building2,
@@ -124,6 +124,15 @@ export default function AboutHomeStar() {
               <blockquote className="font-serif text-xl sm:text-2xl leading-snug text-white mt-4">
                 “A good property decision should feel calm, informed, and transparent from your very first visit to the day keys change hands.”
               </blockquote>
+
+              {/* Executive Portrait */}
+              <div className="mt-6 rounded-2xl overflow-hidden border-2 border-[#C69C3D]/50 shadow-lg bg-[#0e2c1f]">
+                <img
+                  src="/hitesh-mittal.png"
+                  alt="Hitesh Mittal — Founder & Director, Home Star Housing"
+                  className="w-full h-auto object-cover object-top block"
+                />
+              </div>
 
               <div className="mt-5 pt-5 border-t border-white/15 flex items-center justify-between gap-4">
                 <div>
