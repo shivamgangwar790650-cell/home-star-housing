@@ -92,9 +92,9 @@ export default function HeroBanner() {
             </p>
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-[66px] font-extrabold text-white leading-[1.06] tracking-tight drop-shadow-sm">
-              Your next address.
+              Choose your next address
               <br />
-              Chosen with clarity.
+              <span className="text-[#f3d991]">with Home Star Housing</span>
             </h1>
 
             <p className="text-sm sm:text-base text-white/90 mt-5 max-w-lg leading-relaxed font-normal drop-shadow-sm">
