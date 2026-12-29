@@ -7,7 +7,6 @@ import {
   Briefcase,
   ArrowRight,
   MapPin,
-  MessageCircle,
 } from "lucide-react";
 
 const WHATSAPP_NUM = "918178799197";
@@ -21,6 +20,60 @@ const ZONES = [
 
 const waLink = (text) =>
   `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(text)}`;
+
+const CARDS = [
+  {
+    step: "01",
+    badge: "Verified Resale",
+    title: "NBCC & Amrapali Resale",
+    desc: "Ready and near-possession resale units across NBCC-delivered and Amrapali societies.",
+    icon: Building2,
+    cta: "Enquire Now",
+    waText:
+      "Hi, I am interested in NBCC & Amrapali Resale properties with Home Star Housing.",
+  },
+  {
+    step: "02",
+    badge: "Ready to Move",
+    title: "Residence Resale",
+    desc: "Handpicked 2, 3 & 4 BHK resale apartments with transparent pricing and smooth transfer.",
+    icon: Home,
+    cta: "Explore Resale",
+    waText:
+      "Hi, I am looking for Residence Resale apartments with Home Star Housing.",
+  },
+  {
+    step: "03",
+    badge: "Fresh Bookings",
+    title: "Residence New Launch",
+    desc: "",
+    icon: Sparkles,
+    cta: "All New Launches",
+    waText:
+      "Hi, I want details for Residence New Launch projects with Home Star Housing.",
+    zones: ZONES,
+  },
+  {
+    step: "04",
+    badge: "High ROI",
+    title: "Commercial New Launch",
+    desc: "High-street retail shops, food courts, and office spaces in upcoming commercial hubs.",
+    icon: Store,
+    cta: "Get Plans",
+    waText:
+      "Hi, I am interested in Commercial New Launch investment options with Home Star Housing.",
+  },
+  {
+    step: "05",
+    badge: "Pre-Leased & Resale",
+    title: "Commercial Resale",
+    desc: "Ready shops, pre-leased commercial assets, and offices with immediate rental yield.",
+    icon: Briefcase,
+    cta: "View Options",
+    waText:
+      "Hi, I am interested in Commercial Resale / pre-leased properties with Home Star Housing.",
+  },
+];
 
 export default function UpcomingProjects() {
   return (
@@ -42,158 +95,70 @@ export default function UpcomingProjects() {
           </p>
         </div>
 
-        {/* 5 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Card 1: NBCC & Amrapali Resale */}
-          <div className="group bg-white rounded-2xl border border-[#e5dec9] p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#C69C3D] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-[#143D2B] text-[#f3d991] flex items-center justify-center mb-4 group-hover:scale-105 transition">
-                <Building2 className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF8F3] border border-[#e5dec9] text-[#B8902E] mb-2.5">
-                01 · Verified Resale
-              </span>
-              <h3 className="font-serif text-xl font-bold text-[#143D2B]">
-                NBCC &amp; Amrapali Resale
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
-                Ready and near-possession resale units across NBCC-delivered and Amrapali societies in Greater Noida West.
-              </p>
-            </div>
-            <a
-              href={waLink(
-                "Hi, I am interested in NBCC & Amrapali Resale properties with Home Star Housing."
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#143D2B] hover:bg-[#0e2c1f] text-[#f3d991] text-xs font-extrabold transition"
-            >
-              Enquire on WhatsApp <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-
-          {/* Card 2: Residence Resale */}
-          <div className="group bg-white rounded-2xl border border-[#e5dec9] p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#C69C3D] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-[#143D2B] text-[#f3d991] flex items-center justify-center mb-4 group-hover:scale-105 transition">
-                <Home className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF8F3] border border-[#e5dec9] text-[#B8902E] mb-2.5">
-                02 · Ready to Move
-              </span>
-              <h3 className="font-serif text-xl font-bold text-[#143D2B]">
-                Residence Resale
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
-                Handpicked 2 BHK, 3 BHK, and 4 BHK resale apartments with transparent pricing and smooth transfer support.
-              </p>
-            </div>
-            <a
-              href={waLink(
-                "Hi, I am looking for Residence Resale apartments with Home Star Housing."
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#143D2B] hover:bg-[#0e2c1f] text-[#f3d991] text-xs font-extrabold transition"
-            >
-              Explore Resale Homes <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-
-          {/* Card 3: Residence New Launch (with 4 sub-zones inside) */}
-          <div className="group bg-[#143D2B] text-white rounded-2xl border-2 border-[#C69C3D]/70 p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-1">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-[#C69C3D] text-[#143D2B] flex items-center justify-center mb-4 group-hover:scale-105 transition">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border border-[#C69C3D]/50 text-[#f3d991] mb-2.5">
-                03 · Fresh Bookings
-              </span>
-              <h3 className="font-serif text-xl font-bold text-white">
-                Residence New Launch
-              </h3>
-              <p className="text-xs text-emerald-100/85 mt-1.5 leading-relaxed">
-                Select your preferred corridor for pre-launch pricing and floor plans:
-              </p>
-
-              {/* 4 Sub-Locations inside Card 3 */}
-              <div className="mt-4 grid grid-cols-1 gap-2">
-                {ZONES.map((zone) => (
-                  <a
-                    key={zone.label}
-                    href={waLink(
-                      `Hi, I want details for Residence New Launch projects in ${zone.query}.`
-                    )}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 hover:bg-[#C69C3D] hover:text-[#143D2B] border border-white/15 text-xs font-bold transition"
-                  >
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#f3d991] shrink-0" />
-                      {zone.label}
+        {/* 5 Equal-Size, Same-Theme Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+          {CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.step}
+                className="group h-full bg-white rounded-2xl border border-[#e5dec9] p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#C69C3D] transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#143D2B] text-[#f3d991] flex items-center justify-center group-hover:scale-105 transition">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF8F3] border border-[#e5dec9] text-[#B8902E]">
+                      {card.step}
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+                  </div>
 
-          {/* Card 4: Commercial New Launch */}
-          <div className="group bg-white rounded-2xl border border-[#e5dec9] p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#C69C3D] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-[#143D2B] text-[#f3d991] flex items-center justify-center mb-4 group-hover:scale-105 transition">
-                <Store className="w-6 h-6" />
-              </div>
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF8F3] border border-[#e5dec9] text-[#B8902E] mb-2.5">
-                04 · High ROI
-              </span>
-              <h3 className="font-serif text-xl font-bold text-[#143D2B]">
-                Commercial New Launch
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
-                High-street retail shops, food courts, and IT/office spaces in prime upcoming commercial hubs.
-              </p>
-            </div>
-            <a
-              href={waLink(
-                "Hi, I am interested in Commercial New Launch investment options with Home Star Housing."
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#143D2B] hover:bg-[#0e2c1f] text-[#f3d991] text-xs font-extrabold transition"
-            >
-              Get Commercial Plans <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#B8902E] mb-1">
+                    {card.badge}
+                  </p>
+                  <h3 className="font-serif text-[17px] font-bold text-[#143D2B] leading-snug min-h-[46px]">
+                    {card.title}
+                  </h3>
 
-          {/* Card 5: Commercial Resale */}
-          <div className="group bg-white rounded-2xl border border-[#e5dec9] p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#C69C3D] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-[#143D2B] text-[#f3d991] flex items-center justify-center mb-4 group-hover:scale-105 transition">
-                <Briefcase className="w-6 h-6" />
+                  {card.zones ? (
+                    <div className="mt-3 space-y-1.5">
+                      {card.zones.map((zone) => (
+                        <a
+                          key={zone.label}
+                          href={waLink(
+                            `Hi, I want details for Residence New Launch projects in ${zone.query}.`
+                          )}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#FAF8F3] hover:bg-[#143D2B] text-[#143D2B] hover:text-[#f3d991] border border-[#e5dec9] hover:border-[#143D2B] text-[11px] font-bold transition"
+                        >
+                          <span className="inline-flex items-center gap-1 truncate">
+                            <MapPin className="w-3 h-3 text-[#B8902E] shrink-0" />
+                            <span className="truncate">{zone.label}</span>
+                          </span>
+                          <ArrowRight className="w-3 h-3 shrink-0 ml-1" />
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-gray-600 mt-3 leading-relaxed">
+                      {card.desc}
+                    </p>
+                  )}
+                </div>
+
+                <a
+                  href={waLink(card.waText)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center justify-between w-full px-3.5 py-2.5 rounded-xl bg-[#143D2B] hover:bg-[#0e2c1f] text-[#f3d991] text-xs font-extrabold transition"
+                >
+                  {card.cta} <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FAF8F3] border border-[#e5dec9] text-[#B8902E] mb-2.5">
-                05 · Pre-Leased &amp; Resale
-              </span>
-              <h3 className="font-serif text-xl font-bold text-[#143D2B]">
-                Commercial Resale
-              </h3>
-              <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
-                Ready shops, pre-leased commercial assets, and office spaces with immediate rental yield potential.
-              </p>
-            </div>
-            <a
-              href={waLink(
-                "Hi, I am interested in Commercial Resale / pre-leased properties with Home Star Housing."
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#143D2B] hover:bg-[#0e2c1f] text-[#f3d991] text-xs font-extrabold transition"
-            >
-              View Resale Options <MessageCircle className="w-4 h-4" />
-            </a>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>
