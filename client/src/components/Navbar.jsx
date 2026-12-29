@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, Lock, MessageCircle } from "lucide-react";
-import Logo from "./Logo";
+
 
 const WHATSAPP_NUM = "918178799197";
 
@@ -40,7 +40,7 @@ export default function Navbar() {
             className="flex flex-col items-start justify-center shrink-0 py-0.5 leading-tight"
           >
             <div className="flex items-center">
-              <Logo />
+              <img src="/navbar-logo.png" alt="Home Star Housing India Pvt Ltd" className="h-14 sm:h-16 w-auto object-contain" />
             </div>
           </a>
 
