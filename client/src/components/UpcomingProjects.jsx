@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import {
   Building2,
   Home,
@@ -96,7 +96,30 @@ export default function UpcomingProjects() {
         </div>
 
         {/* 5 Equal-Size, Same-Theme Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+                {/* NBCC & Amrapali Featured Partner Societies Strip */}
+        <div className="mb-10 bg-white border border-[#e5dec9] rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-[#e5dec9]/70">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#B8902E]">
+                Verified Project Partners
+              </span>
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#143D2B]">
+                NBCC &amp; Amrapali Resale Societies
+              </h3>
+            </div>
+            <span className="text-xs font-semibold text-gray-500">
+              Greater Noida West · Noida Extension
+            </span>
+          </div>
+          <div className="rounded-xl overflow-hidden border border-[#e5dec9]/60 bg-white">
+            <img
+              src="/nbcc-amrapali-logos.jpg"
+              alt="NBCC, Amrapali Verona Heights, Amrapali Golf Homes, Aspire Leisure Park by Gaurs, Eternia, Aspire"
+              className="w-full h-auto max-h-80 object-contain mx-auto block"
+            />
+          </div>
+        </div>
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
           {CARDS.map((card) => {
             const Icon = card.icon;
             return (
