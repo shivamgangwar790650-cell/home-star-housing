@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, Lock, MessageCircle } from "lucide-react";
 import Logo from "./Logo";
@@ -42,9 +42,6 @@ export default function Navbar() {
             <div className="flex items-center">
               <Logo />
             </div>
-            <p className="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-[#B8902E] leading-none mt-0.5">
-              A Unit of Richa Lifestyle Retail
-            </p>
           </a>
 
           {/* Center: Clean Single-Line Nav Links (Desktop) */}
