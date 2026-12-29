@@ -60,6 +60,7 @@ const CARDS = [
     step: "04",
     badge: "High ROI",
     title: "Commercial New Launch",
+    image: "/commercial-new-launch-logos.png",
     desc: "High-street retail shops, food courts, and office spaces in upcoming commercial hubs.",
     icon: Store,
     cta: "Get Plans",
