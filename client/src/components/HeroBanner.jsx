@@ -61,7 +61,7 @@ export default function HeroBanner() {
       </div>
 
       {/* 2. Full-Screen Cinematic Hero Banner */}
-      <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] flex items-center overflow-hidden bg-[#0e2c1f]">
+      <section className="relative w-full min-h-[72vh] sm:min-h-[76vh] flex items-center overflow-hidden bg-[#0e2c1f]">
         {SLIDES.map((slide, idx) => (
           <img
             key={slide.url}
