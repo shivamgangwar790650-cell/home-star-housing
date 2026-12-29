@@ -1,6 +1,7 @@
 ﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, Lock, MessageCircle } from "lucide-react";
+import Logo from "./Logo";
 
 const WHATSAPP_NUM = "918178799197";
 
@@ -31,24 +32,19 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#e5dec9] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[72px] gap-4">
-          {/* Left: Logo + Brand Name */}
+        <div className="flex items-center justify-between h-16 sm:h-[76px] gap-4">
+          {/* Left: Your Original Logo + Subtitle */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "#home")}
-            className="flex items-center gap-2.5 shrink-0"
+            className="flex flex-col items-start justify-center shrink-0"
           >
-            <div className="w-9 h-9 rounded-lg bg-[#143D2B] text-[#f3d991] font-serif font-extrabold flex items-center justify-center text-sm border border-[#C69C3D]/60 shadow-sm">
-              HS
+            <div className="flex items-center">
+              <Logo />
             </div>
-            <div className="leading-tight">
-              <p className="font-serif font-bold text-base sm:text-lg text-[#143D2B] tracking-tight">
-                Home Star Housing
-              </p>
-              <p className="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] uppercase text-[#B8902E]">
-                India Pvt. Ltd.
-              </p>
-            </div>
+            <p className="text-[9px] sm:text-[10px] font-bold tracking-[0.14em] uppercase text-[#B8902E] leading-none mt-0.5">
+              A Unit of Richa Lifestyle Retail
+            </p>
           </a>
 
           {/* Center: Clean Single-Line Nav Links (Desktop) */}
