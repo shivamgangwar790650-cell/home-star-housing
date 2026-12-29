@@ -1,264 +1,191 @@
-﻿import React from "react";
-import {
-  Phone,
-  MessageCircle,
-  ArrowRight,
-  Building2,
-  Calculator,
-  ShieldCheck,
-  Clock,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+﻿import React, { useEffect, useState } from "react";
+import { ArrowRight, Building2, MessageCircle, Sparkles } from "lucide-react";
 
 const WHATSAPP_NUM = "918178799197";
 
-const tickerItems = [
-  "HOME STAR HOUSING INDIA PVT. LTD. · Greater Noida West",
-  "Verified Resale & Fresh Bookings · Techzone IV & Sector 4",
-  "Complimentary File & Documentation Guidance",
-  "Direct Buyer–Seller Coordination · +91 81787 99197",
+const SLIDES = [
+  {
+    url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
+    alt: "Modern glass high-rise commercial towers",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=85",
+    alt: "Luxury residential apartment towers skyline",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=85",
+    alt: "Aerial cityscape view of high-rise towers",
+  },
+  {
+    url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=85",
+    alt: "Contemporary residential complex architecture",
+  },
 ];
 
 export default function HeroBanner() {
-  const tickerTrack = [...tickerItems, ...tickerItems];
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
-    <div id="home" className="w-full">
+    <div id="home" className="w-full relative">
       <style>{`
-        @keyframes hsh-ticker {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
+        @keyframes hero-kenburns {
+          0% { transform: scale(1.0); }
+          100% { transform: scale(1.09); }
         }
-        .hsh-ticker-track {
-          display: flex;
-          width: max-content;
-          animation: hsh-ticker 28s linear infinite;
+        .hero-slide-active {
+          opacity: 1;
+          animation: hero-kenburns 6s ease-out forwards;
         }
-        .hsh-ticker-wrap:hover .hsh-ticker-track {
-          animation-play-state: paused;
+        .hero-slide-inactive {
+          opacity: 0;
         }
       `}</style>
 
-      {/* 1. Top Info Bar */}
-      <div className="bg-[#0e2c1f] text-emerald-100/90 text-[11px] sm:text-xs border-b border-[#C69C3D]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#C69C3D]" />
-              B-2, 002 Amrapali Golf Homes &amp; Kingswood, Sector 4, Greater Noida West
-            </span>
-            <span className="hidden md:inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#C69C3D]" />
-              10 AM – 6 PM (Tuesday Closed)
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline-flex items-center gap-1 text-[#f3d991] font-semibold">
-              <Sparkles className="w-3 h-3" /> Welcome 2027
-            </span>
-            <a
-              href="tel:+918178799197"
-              className="inline-flex items-center gap-1.5 font-bold text-white hover:text-[#f3d991] transition"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#C69C3D]" />
-              +91 81787 99197
-            </a>
-          </div>
-        </div>
+      {/* 1. Slim Top Announcement Bar */}
+      <div className="bg-[#FAF8F3] border-b border-[#e5dec9] py-2 px-4 text-center">
+        <p className="text-[11px] sm:text-xs text-[#143D2B] font-medium inline-flex items-center justify-center gap-1.5 flex-wrap">
+          <Sparkles className="w-3.5 h-3.5 text-[#C69C3D] shrink-0" />
+          <span className="font-bold text-[#B8902E]">Happy New Year 2027</span>
+          <span className="text-gray-600">
+            · Wishing our clients and channel partners a year of prosperity, new beginnings and trusted relationships.
+          </span>
+          <Sparkles className="w-3.5 h-3.5 text-[#C69C3D] shrink-0 hidden sm:inline" />
+        </p>
       </div>
 
-      {/* 2. Main Hero Section (EMG exact layout proportions) */}
-      <section className="relative bg-[#143D2B] text-white overflow-hidden">
-        <div className="pointer-events-none absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#C69C3D]/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-0 w-[26rem] h-[26rem] rounded-full bg-emerald-400/10 blur-3xl" />
+      {/* 2. Full-Screen Cinematic Hero Banner */}
+      <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] flex items-center overflow-hidden bg-[#0e2c1f]">
+        {/* Crossfading Background Slides */}
+        {SLIDES.map((slide, idx) => (
+          <img
+            key={slide.url}
+            src={slide.url}
+            alt={slide.alt}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+              idx === active ? "hero-slide-active" : "hero-slide-inactive"
+            }`}
+          />
+        ))}
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Column */}
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-[#f3d991] bg-white/10 border border-[#C69C3D]/40 px-3.5 py-1.5 rounded-full mb-4">
-                <Sparkles className="w-3.5 h-3.5" />
-                Happy New Year 2027 — Home Star Housing
-              </div>
+        {/* Dark Left-to-Right Gradient Overlay for crisp text readability */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(10,31,22,0.88) 0%, rgba(10,31,22,0.68) 45%, rgba(10,31,22,0.28) 100%)",
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 to-transparent" />
 
-              <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#C69C3D]">
-                Property Sale &amp; Purchase Specialists
-              </p>
+        {/* Left-Aligned Foreground Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#f3d991] mb-4">
+              <Building2 className="w-4 h-4 text-[#C69C3D]" />
+              Property Sale &amp; Purchase Specialists
+            </p>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] mt-2">
-                Buy better.
-                <br />
-                <span className="text-[#f3d991]">Sell with confidence.</span>
-              </h1>
+            <h1 className="font-sans text-4xl sm:text-6xl lg:text-[66px] font-extrabold text-white leading-[1.06] tracking-tight drop-shadow-sm">
+              Buy better.
+              <br />
+              Sell with confidence.
+            </h1>
 
-              <p className="text-sm sm:text-base text-emerald-100/85 mt-4 max-w-xl leading-relaxed">
-                Home Star Housing specialises in property sale, purchase, resale, fresh bookings and investment opportunities across Greater Noida West and Noida Extension.
-              </p>
+            <p className="text-sm sm:text-base text-white/90 mt-5 max-w-lg leading-relaxed font-normal drop-shadow-sm">
+              Home Star Housing specialises in property sale, purchase, resale, fresh bookings and investment opportunities across Greater Noida West and Noida Extension.
+            </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
-                    "Hi, I would like to book a free property consultation with Home Star Housing."
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#C69C3D] text-[#143D2B] font-extrabold text-sm px-6 py-3 rounded-xl shadow-md hover:bg-[#b58c2e] transition"
-                >
-                  Book free consultation
-                </a>
-                <button
-                  type="button"
-                  onClick={() =>
-                    document
-                      .getElementById("buy")
-                      ?.scrollIntoView({ behavior: "smooth" })
-                  }
-                  className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/25 text-white font-bold text-sm px-6 py-3 rounded-xl hover:bg-white/15 transition"
-                >
-                  Explore properties <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
+            {/* Two Crisp CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
+                  "Hi, I would like to book a free property consultation with Home Star Housing."
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-[#C69C3D] hover:bg-[#b58c2e] text-[#143D2B] font-extrabold text-sm px-6 py-3 rounded-lg shadow-lg transition"
+              >
+                Book free consultation <ArrowRight className="w-4 h-4" />
+              </a>
 
-              <div className="mt-9 pt-7 border-t border-white/15 grid grid-cols-3 gap-4 max-w-md">
-                <div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-[#f3d991]">
-                    12+
-                  </p>
-                  <p className="text-[11px] sm:text-xs text-emerald-100/80 mt-0.5">
-                    Projects covered
-                  </p>
-                </div>
-                <div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-[#f3d991]">
-                    10+
-                  </p>
-                  <p className="text-[11px] sm:text-xs text-emerald-100/80 mt-0.5">
-                    Top developers
-                  </p>
-                </div>
-                <div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-[#f3d991]">
-                    100%
-                  </p>
-                  <p className="text-[11px] sm:text-xs text-emerald-100/80 mt-0.5">
-                    Verified guidance
-                  </p>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById("buy")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/60 text-white font-bold text-sm px-6 py-3 rounded-lg transition"
+              >
+                Explore properties
+              </button>
             </div>
 
-            {/* Right Column: START HERE Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-[#faf8f3] text-[#143D2B] p-6 sm:p-7 shadow-2xl border-2 border-[#C69C3D]/50">
-                <span className="text-[11px] font-extrabold tracking-[0.22em] uppercase text-[#B8902E]">
-                  Start Here
-                </span>
-                <h2 className="font-serif text-2xl font-bold text-[#143D2B] mt-1">
-                  How can we help?
-                </h2>
-
-                <div className="mt-5 space-y-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      document
-                        .getElementById("buy")
-                        ?.scrollIntoView({ behavior: "smooth" })
-                    }
-                    className="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#e5dec9] hover:border-[#C69C3D] transition group"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#143D2B] text-[#f3d991] flex items-center justify-center shrink-0">
-                      <Building2 className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[#143D2B]">
-                        Buy or sell property
-                      </p>
-                      <p className="text-[11px] text-gray-500">
-                        Property options &amp; genuine buyers
-                      </p>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-[#B8902E] group-hover:translate-x-1 transition" />
-                  </button>
-
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
-                      "Hi, I need complimentary client support regarding property paperwork or resale."
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#e5dec9] hover:border-[#C69C3D] transition group"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#C69C3D] text-[#143D2B] flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[#143D2B]">
-                        Complimentary client support
-                      </p>
-                      <p className="text-[11px] text-gray-500">
-                        Helpful guidance with no separate charge
-                      </p>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-[#B8902E] group-hover:translate-x-1 transition" />
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      document
-                        .getElementById("emi-calculator")
-                        ?.scrollIntoView({ behavior: "smooth" })
-                    }
-                    className="w-full text-left flex items-center gap-3.5 p-3.5 rounded-2xl bg-white border border-[#e5dec9] hover:border-[#C69C3D] transition group"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#143D2B] text-[#f3d991] flex items-center justify-center shrink-0">
-                      <Calculator className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-[#143D2B]">
-                        Home loan EMI planner
-                      </p>
-                      <p className="text-[11px] text-gray-500">
-                        Calculate your monthly EMI instantly
-                      </p>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-[#B8902E] group-hover:translate-x-1 transition" />
-                  </button>
-                </div>
-
-                <a
-                  href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
-                    "Hi, I want to connect with Home Star Housing on WhatsApp."
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 w-full bg-[#143D2B] text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 hover:bg-[#0e2c1f] transition"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#f3d991]" />
-                  WhatsApp Direct Desk
-                </a>
+            {/* 3 Bottom Stats */}
+            <div className="mt-12 flex flex-wrap items-center gap-8 sm:gap-12">
+              <div>
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">
+                  12+
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 mt-0.5">
+                  Projects Covered
+                </p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">
+                  10+
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 mt-0.5">
+                  Years of Expertise
+                </p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">
+                  100%
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 mt-0.5">
+                  Verified Guidance
+                </p>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Slide Indicator Dots */}
+        <div className="absolute bottom-5 left-5 sm:left-8 lg:left-12 z-10 flex items-center gap-2">
+          {SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Slide ${idx + 1}`}
+              onClick={() => setActive(idx)}
+              className={`h-1.5 rounded-full transition-all ${
+                idx === active ? "w-7 bg-[#C69C3D]" : "w-2 bg-white/40"
+              }`}
+            />
+          ))}
         </div>
       </section>
 
-      {/* 3. Thin Bottom Ticker Strip (EMG Partner Strip equivalent) */}
-      <div className="hsh-ticker-wrap bg-[#0e2c1f] border-y border-[#C69C3D]/30 py-2.5 overflow-hidden">
-        <div className="hsh-ticker-track gap-10">
-          {tickerTrack.map((item, idx) => (
-            <span
-              key={idx}
-              className="text-[11px] font-bold tracking-[0.18em] uppercase text-[#f3d991] whitespace-nowrap inline-flex items-center gap-3"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C69C3D]" />
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* 3. Floating WhatsApp Button (Bottom Right) */}
+      <a
+        href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
+          "Hi, I would like to enquire about properties in Greater Noida West."
+        )}`}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm px-4 py-2.5 rounded-full shadow-xl transition"
+      >
+        <MessageCircle className="w-4 h-4 fill-white" />
+        WhatsApp
+      </a>
     </div>
   );
 }
