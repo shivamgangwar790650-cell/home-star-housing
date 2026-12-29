@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowRight, Building2, MessageCircle, Sparkles } from "lucide-react";
 
 const WHATSAPP_NUM = "918178799197";
@@ -92,9 +92,9 @@ export default function HeroBanner() {
             </p>
 
             <h1 className="font-sans text-4xl sm:text-6xl lg:text-[66px] font-extrabold text-white leading-[1.06] tracking-tight drop-shadow-sm">
-              Buy better.
+              Your next address.
               <br />
-              Sell with confidence.
+              Chosen with clarity.
             </h1>
 
             <p className="text-sm sm:text-base text-white/90 mt-5 max-w-lg leading-relaxed font-normal drop-shadow-sm">
