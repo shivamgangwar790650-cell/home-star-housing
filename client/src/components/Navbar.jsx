@@ -32,12 +32,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#e5dec9] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[76px] gap-4">
+        <div className="flex items-center justify-between min-h-[76px] sm:min-h-[88px] py-2.5 sm:py-3 gap-4">
           {/* Left: Your Original Logo + Subtitle */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "#home")}
-            className="flex flex-col items-start justify-center shrink-0"
+            className="flex flex-col items-start justify-center shrink-0 py-0.5 leading-tight"
           >
             <div className="flex items-center">
               <Logo />
