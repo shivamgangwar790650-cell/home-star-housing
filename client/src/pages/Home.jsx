@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import API from '../api';
 import Logo from '../components/Logo';
+import Navbar from '../components/Navbar';
 import HeroBanner from '../components/HeroBanner';
 import FeaturedDevelopers from '../components/FeaturedDevelopers';
 import EmiCalculator from '../components/EmiCalculator';
@@ -134,71 +135,7 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-[#f8f6f0]">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/98 backdrop-blur-md border-b border-[#e5dec9] shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-6">
-          <a href="#buy" className="flex items-center gap-2 shrink-0">
-            <Logo />
-          </a>
-
-          <nav className="hidden md:flex items-center gap-8 text-[15px] font-semibold text-[#143d2b] tracking-wide">
-            <a href="#buy" className="hover:text-[#c69c3d] transition">Buy</a>
-            <a href="#projects" className="hover:text-[#c69c3d] transition">Projects</a>
-            <a href="#sell" className="hover:text-[#c69c3d] transition">Sell</a>
-            <button
-              onClick={() => { setOnlyShortlist(true); document.getElementById('buy')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="hover:text-[#c69c3d] transition flex items-center gap-1"
-            >
-              Shortlist ({shortlist.length})
-            </button>
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 bg-[#143D2B] text-[#f3d991] hover:bg-[#0e2c1f] border border-[#C69C3D]/60 text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition"
-            >
-              CRM Login
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            {user?.role === 'admin' && (
-              <Link
-                to="/admin"
-                className="hidden sm:inline-flex items-center gap-1 bg-[#c69c3d]/15 text-[#143d2b] border border-[#c69c3d]/40 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-[#c69c3d]/25"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" /> Admin
-              </Link>
-            )}
-
-            {user ? (
-              <div className="flex items-center gap-2">
-                <span className="hidden sm:inline text-xs font-semibold text-[#143d2b] flex items-center gap-1">
-                  <UserIcon className="w-3.5 h-3.5 inline" /> {user.name.split(' ')[0]}
-                </span>
-                <button
-                  onClick={handleLogout}
-                  className="p-2 rounded-lg border border-gray-200 hover:bg-gray-50 text-gray-600"
-                  title="Logout"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setAuthOpen(true)}
-                className="px-3.5 py-1.5 rounded-lg border border-[#143d2b] text-[#143d2b] text-sm font-semibold hover:bg-[#143d2b] hover:text-white transition"
-              >
-                Sign in
-              </button>
-            )}
-
-            <a
-              href="tel:+918178799197"
-              className="hidden sm:inline-flex items-center gap-1.5 bg-[#143d2b] text-white px-3.5 py-1.5 rounded-lg text-sm font-semibold hover:bg-[#0e2c1f] transition"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#c69c3d]" /> +91 81787 99197
-            </a>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Hero */}
       <HeroBanner />
