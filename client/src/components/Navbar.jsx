@@ -44,16 +44,17 @@ export default function Navbar() {
             </div>
           </a>
 
-          {/* Center: Clean Single-Line Nav Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-6 text-[13px] font-semibold text-[#143D2B]">
+          {/* Center: Clean Single-Line Nav Links (Desktop) with Highlight, Pop & Animated Underline */}
+          <nav className="hidden lg:flex items-center gap-2 text-[13px] font-semibold text-[#143D2B]">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="hover:text-[#B8902E] transition whitespace-nowrap"
+                className="group relative px-3 py-2 rounded-lg whitespace-nowrap transition-all duration-200 ease-out hover:text-[#B8902E] hover:bg-[#FAF8F3] hover:-translate-y-0.5 hover:scale-105"
               >
                 {link.label}
+                <span className="absolute left-3 right-3 bottom-1 h-[2px] bg-[#C69C3D] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out rounded-full" />
               </a>
             ))}
           </nav>
