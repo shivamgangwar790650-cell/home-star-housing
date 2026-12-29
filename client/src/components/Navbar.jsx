@@ -32,7 +32,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#e5dec9] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between min-h-[76px] sm:min-h-[88px] py-2.5 sm:py-3 gap-4">
+        <div className="flex items-center justify-between min-h-[96px] sm:min-h-[112px] py-2 sm:py-2.5 gap-4">
           {/* Left: Your Original Logo + Subtitle */}
           <a
             href="#home"
@@ -40,7 +40,7 @@ export default function Navbar() {
             className="flex flex-col items-start justify-center shrink-0 py-0.5 leading-tight"
           >
             <div className="flex items-center">
-              <img src="/navbar-logo.png" alt="Home Star Housing India Pvt Ltd" className="h-14 sm:h-16 w-auto object-contain" />
+              <img src="/navbar-logo.png" alt="Home Star Housing India Pvt Ltd" className="h-20 sm:h-24 w-auto max-w-none object-contain scale-[1.04] origin-left" />
             </div>
           </a>
 
