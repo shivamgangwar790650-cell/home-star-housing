@@ -48,6 +48,7 @@ const CARDS = [
     step: "03",
     badge: "Fresh Bookings",
     title: "Residence New Launch",
+    image: "/residence-new-launch-logos.png",
     desc: "",
     icon: Sparkles,
     cta: "All New Launches",
@@ -124,7 +125,17 @@ export default function UpcomingProjects() {
                   </h3>
 
                   {card.zones ? (
-                    <div className="mt-3 space-y-1.5">
+                    <>
+                      {card.image && (
+                        <div className="mt-3 mb-3 rounded-xl overflow-hidden border border-[#e5dec9] bg-white">
+                          <img
+                            src={card.image}
+                            alt={card.title}
+                            className="w-full h-36 object-contain p-1.5 block"
+                          />
+                        </div>
+                      )}
+                      <div className="mt-3 space-y-1.5">
                       {card.zones.map((zone) => (
                         <a
                           key={zone.label}
@@ -143,6 +154,7 @@ export default function UpcomingProjects() {
                         </a>
                       ))}
                     </div>
+                    </>
                   ) : (
                     <>
                       {card.image && (
