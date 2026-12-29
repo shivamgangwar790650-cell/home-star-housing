@@ -114,7 +114,7 @@ export default function AboutHomeStar() {
 
           {/* Right: Signature Brand Promise Card */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-3xl bg-[#143D2B] text-white p-7 sm:p-9 border-2 border-[#C69C3D]/40 shadow-xl overflow-hidden">
+            <div className="relative rounded-3xl bg-[#143D2B] text-white p-6 sm:p-7 border-2 border-[#C69C3D]/40 shadow-xl overflow-hidden flex flex-col justify-between h-full">
               <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#C69C3D]/15 blur-2xl" />
 
               <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#f3d991]">
@@ -130,7 +130,7 @@ export default function AboutHomeStar() {
                 <img
                   src="/hitesh-mittal.png"
                   alt="Hitesh Mittal — Founder & Director, Home Star Housing"
-                  className="w-full h-auto object-cover object-top block"
+                  className="w-full h-72 sm:h-80 object-cover object-top block"
                 />
               </div>
 
