@@ -17,7 +17,7 @@ const PHONE_DISPLAY = "+91 81787 99197";
 const NAV_LINKS = [
   { label: "Properties", href: "#buy" },
   { label: "EMI Calculator", href: "#emi-calculator" },
-  { label: "Upcoming", href: "#projects" },
+  { label: "Upcoming Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Team", href: "#team" },
   { label: "Reviews", href: "#reviews" },
