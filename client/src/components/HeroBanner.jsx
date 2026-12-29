@@ -3,25 +3,21 @@ import { ArrowRight, Building2, MessageCircle, Sparkles } from "lucide-react";
 
 const WHATSAPP_NUM = "918178799197";
 
-const VIDEO_CLIPS = [
+const SLIDES = [
   {
-    src: "/hero/clip1.mp4",
-    poster: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
+    url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
     label: "Noida Expressway & High-Rise Skyline",
   },
   {
-    src: "/hero/clip2.mp4",
-    poster: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80",
+    url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=85",
     label: "Greater Noida West Residential Towers",
   },
   {
-    src: "/hero/clip3.mp4",
-    poster: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=80",
+    url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=85",
     label: "Techzone IV & Sector 4 Corridor",
   },
   {
-    src: "/hero/clip4.mp4",
-    poster: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80",
+    url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=85",
     label: "Amrapali Golf Homes & Kingswood",
   },
 ];
@@ -31,13 +27,27 @@ export default function HeroBanner() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % VIDEO_CLIPS.length);
-    }, 6000);
+      setActive((prev) => (prev + 1) % SLIDES.length);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
   return (
     <div id="home" className="w-full relative">
+      <style>{`
+        @keyframes hero-kenburns {
+          0% { transform: scale(1.0); }
+          100% { transform: scale(1.1); }
+        }
+        .hero-slide-active {
+          opacity: 1;
+          animation: hero-kenburns 6s ease-out forwards;
+        }
+        .hero-slide-inactive {
+          opacity: 0;
+        }
+      `}</style>
+
       {/* 1. Slim Top Announcement Bar */}
       <div className="bg-[#FAF8F3] border-b border-[#e5dec9] py-2 px-4 text-center">
         <p className="text-[11px] sm:text-xs text-[#143D2B] font-medium inline-flex items-center justify-center gap-1.5 flex-wrap">
@@ -50,25 +60,20 @@ export default function HeroBanner() {
         </p>
       </div>
 
-      {/* 2. Full-Screen Cinematic Hero Banner with 4 Video Clips */}
+      {/* 2. Full-Screen Cinematic Hero Banner */}
       <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] flex items-center overflow-hidden bg-[#0e2c1f]">
-        {VIDEO_CLIPS.map((clip, idx) => (
-          <video
-            key={clip.src}
-            src={clip.src}
-            poster={clip.poster}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
+        {SLIDES.map((slide, idx) => (
+          <img
+            key={slide.url}
+            src={slide.url}
+            alt={slide.label}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-              idx === active ? "opacity-100" : "opacity-0"
+              idx === active ? "hero-slide-active" : "hero-slide-inactive"
             }`}
           />
         ))}
 
-        {/* Dark Left-to-Right Gradient Overlay for crisp text readability */}
+        {/* Dark Left-to-Right Gradient Overlay */}
         <div
           className="absolute inset-0"
           style={{
@@ -96,7 +101,6 @@ export default function HeroBanner() {
               Home Star Housing specialises in property sale, purchase, resale, fresh bookings and investment opportunities across Greater Noida West and Noida Extension.
             </p>
 
-            {/* Two Crisp CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href={`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(
@@ -122,28 +126,21 @@ export default function HeroBanner() {
               </button>
             </div>
 
-            {/* 3 Bottom Stats */}
             <div className="mt-12 flex flex-wrap items-center gap-8 sm:gap-12">
               <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-white">
-                  12+
-                </p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">12+</p>
                 <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 mt-0.5">
                   Projects Covered
                 </p>
               </div>
               <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-white">
-                  10+
-                </p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">10+</p>
                 <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 mt-0.5">
                   Years of Expertise
                 </p>
               </div>
               <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-white">
-                  100%
-                </p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
                 <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-white/75 mt-0.5">
                   Verified Guidance
                 </p>
@@ -152,14 +149,14 @@ export default function HeroBanner() {
           </div>
         </div>
 
-        {/* Clip Indicator Dots + Location Label */}
+        {/* Slide Indicator Dots + Location Label */}
         <div className="absolute bottom-5 left-5 sm:left-8 lg:left-12 z-10 flex items-center gap-3">
           <div className="flex items-center gap-2">
-            {VIDEO_CLIPS.map((clip, idx) => (
+            {SLIDES.map((slide, idx) => (
               <button
-                key={clip.src}
+                key={slide.url}
                 type="button"
-                aria-label={`Play clip ${idx + 1}: ${clip.label}`}
+                aria-label={`Slide ${idx + 1}: ${slide.label}`}
                 onClick={() => setActive(idx)}
                 className={`h-1.5 rounded-full transition-all ${
                   idx === active ? "w-7 bg-[#C69C3D]" : "w-2 bg-white/40"
@@ -168,7 +165,7 @@ export default function HeroBanner() {
             ))}
           </div>
           <span className="hidden sm:inline text-[11px] font-semibold tracking-wider text-white/80">
-            {VIDEO_CLIPS[active].label}
+            {SLIDES[active].label}
           </span>
         </div>
       </section>
