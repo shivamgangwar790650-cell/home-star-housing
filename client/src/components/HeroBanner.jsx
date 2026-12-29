@@ -1,24 +1,32 @@
-import React, { useEffect, useState } from "react";
-import { ArrowRight, Building2, MessageCircle, Sparkles } from "lucide-react";
+﻿import React, { useEffect, useState } from "react";
+import { ArrowRight, Building2, MapPin, MessageCircle, Sparkles } from "lucide-react";
 
 const WHATSAPP_NUM = "918178799197";
 
 const SLIDES = [
   {
-    url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
-    label: "Noida Expressway & High-Rise Skyline",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=85",
-    label: "Greater Noida West Residential Towers",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=85",
-    label: "Techzone IV & Sector 4 Corridor",
-  },
-  {
-    url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=85",
+    url: "/hero/amrapali-golf-homes.jpg",
+    fallback: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=85",
     label: "Amrapali Golf Homes & Kingswood",
+    location: "Sector 4 · Greater Noida West",
+  },
+  {
+    url: "/hero/amrapali-dream-valley.jpg",
+    fallback: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=85",
+    label: "Amrapali Dream Valley 2",
+    location: "Techzone IV · Noida Extension",
+  },
+  {
+    url: "/hero/amrapali-verona-heights.jpg",
+    fallback: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
+    label: "Amrapali Verona Heights",
+    location: "Techzone IV · Greater Noida West",
+  },
+  {
+    url: "/hero/gaur-city-noida-ext.jpg",
+    fallback: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=85",
+    label: "Gaur City & Techzone IV Corridor",
+    location: "Greater Noida West · Noida",
   },
 ];
 
@@ -64,9 +72,14 @@ export default function HeroBanner() {
       <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] flex items-center overflow-hidden bg-[#0e2c1f]">
         {SLIDES.map((slide, idx) => (
           <img
-            key={slide.url}
+            key={slide.label}
             src={slide.url}
-            alt={slide.label}
+            onError={(e) => {
+              if (e.currentTarget.src !== slide.fallback) {
+                e.currentTarget.src = slide.fallback;
+              }
+            }}
+            alt={`${slide.label} — ${slide.location}`}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
               idx === active ? "hero-slide-active" : "hero-slide-inactive"
             }`}
@@ -149,12 +162,12 @@ export default function HeroBanner() {
           </div>
         </div>
 
-        {/* Slide Indicator Dots + Location Label */}
-        <div className="absolute bottom-5 left-5 sm:left-8 lg:left-12 z-10 flex items-center gap-3">
+        {/* Slide Indicator Dots + Real Society Location Badge */}
+        <div className="absolute bottom-5 left-5 sm:left-8 lg:left-12 z-10 flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
             {SLIDES.map((slide, idx) => (
               <button
-                key={slide.url}
+                key={slide.label}
                 type="button"
                 aria-label={`Slide ${idx + 1}: ${slide.label}`}
                 onClick={() => setActive(idx)}
@@ -164,8 +177,10 @@ export default function HeroBanner() {
               />
             ))}
           </div>
-          <span className="hidden sm:inline text-[11px] font-semibold tracking-wider text-white/80">
-            {SLIDES[active].label}
+          <span className="inline-flex items-center gap-1.5 bg-[#0e2c1f]/75 backdrop-blur-sm border border-[#C69C3D]/40 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide text-white/95">
+            <MapPin className="w-3 h-3 text-[#C69C3D]" />
+            <span>{SLIDES[active].label}</span>
+            <span className="text-white/60 hidden sm:inline">· {SLIDES[active].location}</span>
           </span>
         </div>
       </section>
