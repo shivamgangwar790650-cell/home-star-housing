@@ -37,6 +37,7 @@ const CARDS = [
     step: "02",
     badge: "Ready to Move",
     title: "Residence Resale",
+    image: "/residence-resale-logos.jpg",
     desc: "Handpicked 2, 3 & 4 BHK resale apartments with transparent pricing and smooth transfer.",
     icon: Home,
     cta: "Explore Resale",
