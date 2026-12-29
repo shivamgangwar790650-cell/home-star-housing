@@ -3,22 +3,26 @@ import { ArrowRight, Building2, MessageCircle, Sparkles } from "lucide-react";
 
 const WHATSAPP_NUM = "918178799197";
 
-const SLIDES = [
+const VIDEO_CLIPS = [
   {
-    url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85",
-    alt: "Modern glass high-rise commercial towers",
+    src: "/hero/clip1.mp4",
+    poster: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
+    label: "Noida Expressway & High-Rise Skyline",
   },
   {
-    url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=85",
-    alt: "Luxury residential apartment towers skyline",
+    src: "/hero/clip2.mp4",
+    poster: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80",
+    label: "Greater Noida West Residential Towers",
   },
   {
-    url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=85",
-    alt: "Aerial cityscape view of high-rise towers",
+    src: "/hero/clip3.mp4",
+    poster: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1920&q=80",
+    label: "Techzone IV & Sector 4 Corridor",
   },
   {
-    url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=85",
-    alt: "Contemporary residential complex architecture",
+    src: "/hero/clip4.mp4",
+    poster: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80",
+    label: "Amrapali Golf Homes & Kingswood",
   },
 ];
 
@@ -27,27 +31,13 @@ export default function HeroBanner() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % SLIDES.length);
-    }, 4500);
+      setActive((prev) => (prev + 1) % VIDEO_CLIPS.length);
+    }, 6000);
     return () => clearInterval(timer);
   }, []);
 
   return (
     <div id="home" className="w-full relative">
-      <style>{`
-        @keyframes hero-kenburns {
-          0% { transform: scale(1.0); }
-          100% { transform: scale(1.09); }
-        }
-        .hero-slide-active {
-          opacity: 1;
-          animation: hero-kenburns 6s ease-out forwards;
-        }
-        .hero-slide-inactive {
-          opacity: 0;
-        }
-      `}</style>
-
       {/* 1. Slim Top Announcement Bar */}
       <div className="bg-[#FAF8F3] border-b border-[#e5dec9] py-2 px-4 text-center">
         <p className="text-[11px] sm:text-xs text-[#143D2B] font-medium inline-flex items-center justify-center gap-1.5 flex-wrap">
@@ -60,16 +50,20 @@ export default function HeroBanner() {
         </p>
       </div>
 
-      {/* 2. Full-Screen Cinematic Hero Banner */}
+      {/* 2. Full-Screen Cinematic Hero Banner with 4 Video Clips */}
       <section className="relative w-full min-h-[78vh] sm:min-h-[82vh] flex items-center overflow-hidden bg-[#0e2c1f]">
-        {/* Crossfading Background Slides */}
-        {SLIDES.map((slide, idx) => (
-          <img
-            key={slide.url}
-            src={slide.url}
-            alt={slide.alt}
+        {VIDEO_CLIPS.map((clip, idx) => (
+          <video
+            key={clip.src}
+            src={clip.src}
+            poster={clip.poster}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-              idx === active ? "hero-slide-active" : "hero-slide-inactive"
+              idx === active ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
@@ -158,19 +152,24 @@ export default function HeroBanner() {
           </div>
         </div>
 
-        {/* Slide Indicator Dots */}
-        <div className="absolute bottom-5 left-5 sm:left-8 lg:left-12 z-10 flex items-center gap-2">
-          {SLIDES.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              aria-label={`Slide ${idx + 1}`}
-              onClick={() => setActive(idx)}
-              className={`h-1.5 rounded-full transition-all ${
-                idx === active ? "w-7 bg-[#C69C3D]" : "w-2 bg-white/40"
-              }`}
-            />
-          ))}
+        {/* Clip Indicator Dots + Location Label */}
+        <div className="absolute bottom-5 left-5 sm:left-8 lg:left-12 z-10 flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            {VIDEO_CLIPS.map((clip, idx) => (
+              <button
+                key={clip.src}
+                type="button"
+                aria-label={`Play clip ${idx + 1}: ${clip.label}`}
+                onClick={() => setActive(idx)}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === active ? "w-7 bg-[#C69C3D]" : "w-2 bg-white/40"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="hidden sm:inline text-[11px] font-semibold tracking-wider text-white/80">
+            {VIDEO_CLIPS[active].label}
+          </span>
         </div>
       </section>
 
