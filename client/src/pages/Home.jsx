@@ -139,6 +139,8 @@ export default function Home() {
 
       {/* Hero */}
       <HeroBanner />
+      <EmiCalculator />
+      <UpcomingProjects />
       <FeaturedDevelopers />
 
       <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full relative overflow-hidden">
@@ -328,8 +330,6 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <EmiCalculator />
-      <UpcomingProjects />
       <AboutHomeStar />
       <LeadershipTeam />
       <HappyClients />
