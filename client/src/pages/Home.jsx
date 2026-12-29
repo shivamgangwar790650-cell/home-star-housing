@@ -140,8 +140,8 @@ export default function Home() {
       {/* Hero */}
       <HeroBanner />
       <EmiCalculator />
-      <UpcomingProjects />
       <FeaturedDevelopers />
+      <UpcomingProjects />
 
       <section id="buy" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full relative overflow-hidden">
         <div className="hidden lg:flex pointer-events-none select-none items-center justify-center absolute right-8 xl:right-20 top-6 xl:top-8 z-0">
