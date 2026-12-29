@@ -44,14 +44,14 @@ export default function LeadershipTeam() {
               key={idx}
               className="bg-white rounded-2xl border border-[#e5dec9] overflow-hidden shadow-sm hover:shadow-md transition flex flex-col"
             >
-              <div className="h-56 overflow-hidden bg-[#143D2B]/10">
+              <div className="h-80 sm:h-96 overflow-hidden bg-[#143D2B]/10">
                 <img
                   src={person.image}
                   alt={person.name}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
-              <div className="p-6 flex-1 flex flex-col">
+              <div className="p-7 flex-1 flex flex-col">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#B8902E]">
                   {person.role}
                 </span>
