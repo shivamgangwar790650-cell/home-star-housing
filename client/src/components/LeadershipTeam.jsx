@@ -1,11 +1,11 @@
-﻿import React from "react";
+import React from "react";
 import { Award, ShieldCheck, Users } from "lucide-react";
 
 const leaders = [
   {
     name: "Hitesh Mittal",
     role: "Founder & Director",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    image: "/hitesh-mittal.png",
     bio: "Leading Home Star Housing India Pvt. Ltd. with a commitment to transparent resale pricing, verified property documentation, and dedicated client guidance across Greater Noida West.",
   },
   {
