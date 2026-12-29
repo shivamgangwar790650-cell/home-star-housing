@@ -26,7 +26,7 @@ const CARDS = [
     step: "01",
     badge: "Verified Resale",
     title: "NBCC & Amrapali Resale",
-    image: "/nbcc-amrapali-logos.jpg",
+    image: "/nbcc-amrapali-logos.png",
     desc: "Ready and near-possession resale units across NBCC-delivered and Amrapali societies.",
     icon: Building2,
     cta: "Enquire Now",
